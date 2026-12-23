@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="UTF-8"><title>پاکسازی کش</title></head>
+<body style="font-family:Tahoma;padding:24px;text-align:center;direction:rtl;">
+  <h2>در حال پاکسازی کش قدیمی...</h2>
+  <p id="status">لطفاً صبر کنید...</p>
+  <script>
+    async function reset() {
+      const status = document.getElementById('status');
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (let reg of regs) { await reg.unregister(); }
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          for (let k of keys) { await caches.delete(k); }
+        }
+        status.textContent = '✅ کش پاک شد! در حال باز کردن نسخه جدید...';
+        setTimeout(() => { location.href = './index.html?v=' + Date.now(); }, 1000);
+      } catch(e) {
+        status.textContent = 'خطا: ' + e.message;
+      }
+    }
+    reset();
+  </script>
+</body>
+</html>
