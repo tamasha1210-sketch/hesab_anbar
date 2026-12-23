@@ -2159,30 +2159,23 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-  <script>
-// نسخه ۶.۱ — نمایش درختی داخل فرم کالا + دکمه‌های ساخت سریع زیرمجموعه
-function catOptionsHTML(selectedId) {
-  let html = '<option value="">-- بدون دسته / انتخاب کنید --</option>';
-  function walk(parentId, depth) {
-    catChildren(parentId).forEach(c => {
-      const prefix = depth === 0 ? '■ ' : '&nbsp;&nbsp;'.repeat(depth) + '└ ';
-      html += `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${prefix}${esc(c.name)}</option>`;
-      walk(c.id, depth + 1);
-    });
-  }
-  walk(null, 0);
-  return html;
-}
-
+  // ==================== نسخه ۶.۲: نام خودکار + ساخت سریع دسته ====================
 function showProductForm(id = null) {
   editingProductId = id;
   const p = id ? db.products.find(x => x.id === id) : null;
   const isMat = p ? p.kind === 'material' : curProdTab === 'material';
   const selectedCat = p ? p.categoryId : null;
   const prodTypes = db.productTypes || [];
+  const existingNamesHTML = db.products
+    .filter(pp => (pp.kind === 'material') === isMat && pp.id !== id)
+    .map(pp => `<option value="${esc(pp.name)}">`)
+    .join('');
+
   document.getElementById('form-modal-content').innerHTML = `
     <h2>${p ? 'ویرایش کالا' : 'کالای جدید'}</h2>
-    <label>نام</label><input id="pf-name" value="${p ? esc(p.name) : ''}">
+    <label>نام <small style="color:var(--text2);font-weight:normal;">(با انتخاب دسته خودکار پر می‌شود؛ قابل ویرایش)</small></label>
+    <input id="pf-name" list="pf-name-list" value="${p ? esc(p.name) : ''}" placeholder="نام کالا">
+    <datalist id="pf-name-list">${existingNamesHTML}</datalist>
     <label>نوع آیتم</label>
     <select id="pf-kind" onchange="toggleProductKindFields()">
       <option value="product" ${!isMat?'selected':''}>محصول کارگاه (بلور/سرامیک)</option>
@@ -2190,13 +2183,13 @@ function showProductForm(id = null) {
     </select>
     <div id="pf-product-fields" class="${isMat?'hidden':''}">
       <label>دسته‌بندی درختی (زیرمجموعه)</label>
-      <select id="pf-cat">${catOptionsHTML(selectedCat)}</select>
-      <div class="row" style="margin-bottom:6px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddChildCategory()">+ زیرمجموعه به انتخاب فعلی</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddRootCategory()">+ دسته اصلی جدید</button>
+      <select id="pf-cat" onchange="onProductCategoryChange()">${catOptionsHTML(selectedCat)}</select>
+      <div class="row" style="margin-bottom:4px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddChildCategory()" style="font-size:.78rem;">+ زیرمجموعه</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddRootCategory()" style="font-size:.78rem;">+ دسته اصلی</button>
       </div>
-      <button type="button" class="btn btn-outline btn-sm btn-block" onclick="closeModal();showCategoryManager()">🌳 مدیریت کامل درخت دسته‌بندی</button>
-      <label style="margin-top:8px;">نوع جنس (چندانتخابی)</label>
+      <button type="button" class="btn btn-outline btn-sm btn-block" onclick="closeModal();showCategoryManager()" style="font-size:.8rem;margin-bottom:8px;">🌳 مدیریت کامل درخت دسته‌بندی</button>
+      <label>نوع جنس (چندانتخابی)</label>
       <div style="margin-bottom:8px;">
         ${prodTypes.length === 0 ? '<small class="small-note">نوع جنسی تعریف نشده</small>' :
           prodTypes.map(t => `<label class="type-check-wrap">
@@ -2229,33 +2222,52 @@ function showProductForm(id = null) {
     ${p ? `<button class="btn btn-danger btn-block" onclick="deleteProduct(${p.id})">حذف کالا</button>` : ''}
     <button class="btn btn-outline btn-block" onclick="closeModal()">انصراف</button>
   `;
+
+  const nameInput = document.getElementById('pf-name');
+  if (nameInput) {
+    nameInput.dataset.auto = p ? '0' : '1';
+    nameInput.addEventListener('input', () => { nameInput.dataset.auto = '0'; });
+  }
   document.getElementById('form-modal').classList.add('show');
+}
+
+function onProductCategoryChange() {
+  const nameInput = document.getElementById('pf-name');
+  const catSel = document.getElementById('pf-cat');
+  if (!nameInput || !catSel) return;
+  if (nameInput.dataset.auto !== '1') return;
+  const catId = catSel.value ? Number(catSel.value) : null;
+  if (catId) nameInput.value = catPath(catId);
+  else nameInput.value = '';
 }
 
 function quickAddChildCategory() {
   const sel = document.getElementById('pf-cat');
   const parentId = sel && sel.value ? Number(sel.value) : null;
-  if (!parentId) { showToast('اول یک دسته را در لیست انتخاب کنید', 'error'); return; }
+  if (!parentId) { showToast('اول یک دسته در لیست انتخاب کن', 'error'); return; }
   const parent = catGet(parentId);
   showPrompt(`افزودن زیرمجموعه به «${parent ? parent.name : ''}»`, '', (name) => {
     const newCat = { id: db.nextCategoryId++, name, parentId };
     db.categoryTree.push(newCat);
     saveDB();
-    if (sel) { sel.innerHTML = catOptionsHTML(newCat.id); sel.value = newCat.id; }
+    const sel2 = document.getElementById('pf-cat');
+    if (sel2) { sel2.innerHTML = catOptionsHTML(newCat.id); sel2.value = newCat.id; }
+    onProductCategoryChange();
     showToast('زیرمجموعه ساخته و انتخاب شد', 'success');
   });
 }
 
 function quickAddRootCategory() {
-  showPrompt('نام دسته اصلی جدید (مثلاً استکان یا لیوان)', '', (name) => {
+  showPrompt('نام دسته اصلی جدید', '', (name) => {
     const newCat = { id: db.nextCategoryId++, name, parentId: null };
     db.categoryTree.push(newCat);
     saveDB();
     const sel = document.getElementById('pf-cat');
     if (sel) { sel.innerHTML = catOptionsHTML(newCat.id); sel.value = newCat.id; }
+    onProductCategoryChange();
     showToast('دسته اصلی ساخته و انتخاب شد', 'success');
   });
 }
 </script>
 </body>
-</html>
+</html> 
