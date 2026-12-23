@@ -1,4 +1,4 @@
-const CACHE = 'hesab-anbar-v5';
+const CACHE = 'hesab-anbar-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
