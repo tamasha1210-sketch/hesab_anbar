@@ -103,6 +103,18 @@ th { background: var(--bg); font-weight: bold; color: var(--text2); }
 </style>
 </head>
 <body>
+<div style="flex-shrink:0;padding:6px 12px;background:var(--nav-bg);border-bottom:1px solid var(--border);">
+  <select id="quick-nav" onchange="if(this.value){navigate(this.value);this.value='';}" style="margin:0;font-size:.88rem;">
+    <option value="">⚡ پرش سریع به بخش‌ها...</option>
+    <option value="home">🏠 داشبورد</option>
+    <option value="products">📦 کالاها و مواد اولیه</option>
+    <option value="invoices">🧾 فاکتور خرید و فروش</option>
+    <option value="workshop">🔥 عملیات کارگاه</option>
+    <option value="parties">👥 طرف حساب‌ها</option>
+    <option value="reports">📊 گزارش‌ها و هزینه‌ها</option>
+    <option value="settings">⚙️ تنظیمات</option>
+  </select>
+</div>
 <div id="app">
   <!-- داشبورد -->
   <div id="page-home" class="page active">
