@@ -2170,8 +2170,106 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+<script>
+// نسخه ۶.۱ — نمایش درختی داخل فرم کالا + دکمه‌های ساخت سریع زیرمجموعه
+function catOptionsHTML(selectedId) {
+  let html = '<option value="">-- بدون دسته / انتخاب کنید --</option>';
+  function walk(parentId, depth) {
+    catChildren(parentId).forEach(c => {
+      const prefix = depth === 0 ? '■ ' : '&nbsp;&nbsp;'.repeat(depth) + '└ ';
+      html += `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${prefix}${esc(c.name)}</option>`;
+      walk(c.id, depth + 1);
+    });
+  }
+  walk(null, 0);
+  return html;
+}
+
+function showProductForm(id = null) {
+  editingProductId = id;
+  const p = id ? db.products.find(x => x.id === id) : null;
+  const isMat = p ? p.kind === 'material' : curProdTab === 'material';
+  const selectedCat = p ? p.categoryId : null;
+  const prodTypes = db.productTypes || [];
+  document.getElementById('form-modal-content').innerHTML = `
+    <h2>${p ? 'ویرایش کالا' : 'کالای جدید'}</h2>
+    <label>نام</label><input id="pf-name" value="${p ? esc(p.name) : ''}">
+    <label>نوع آیتم</label>
+    <select id="pf-kind" onchange="toggleProductKindFields()">
+      <option value="product" ${!isMat?'selected':''}>محصول کارگاه (بلور/سرامیک)</option>
+      <option value="material" ${isMat?'selected':''}>مواد اولیه / ترانسفر / بسته‌بندی</option>
+    </select>
+    <div id="pf-product-fields" class="${isMat?'hidden':''}">
+      <label>دسته‌بندی درختی (زیرمجموعه)</label>
+      <select id="pf-cat">${catOptionsHTML(selectedCat)}</select>
+      <div class="row" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddChildCategory()">+ زیرمجموعه به انتخاب فعلی</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="quickAddRootCategory()">+ دسته اصلی جدید</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm btn-block" onclick="closeModal();showCategoryManager()">🌳 مدیریت کامل درخت دسته‌بندی</button>
+      <label style="margin-top:8px;">نوع جنس (چندانتخابی)</label>
+      <div style="margin-bottom:8px;">
+        ${prodTypes.length === 0 ? '<small class="small-note">نوع جنسی تعریف نشده</small>' :
+          prodTypes.map(t => `<label class="type-check-wrap">
+            <input type="checkbox" class="type-check" value="${esc(t)}" ${p && p.types && p.types.includes(t) ? 'checked' : ''}>
+            ${esc(t)}
+          </label>`).join('')}
+      </div>
+      <div class="row">
+        <div><label>تعداد در هر دست</label><input id="pf-dozen" inputmode="numeric" value="${p && p.dozenQty ? p.dozenQty : 12}"></div>
+        <div><label>تعداد در هر کارتن</label><input id="pf-carton" inputmode="numeric" value="${p && p.cartonQty ? p.cartonQty : 60}"></div>
+      </div>
+    </div>
+    <div id="pf-material-fields" class="${isMat?'':'hidden'}">
+      <label>نوع ماده</label>
+      <select id="pf-mattype">
+        <option value="ترانسفر" ${p&&p.materialType==='ترانسفر'?'selected':''}>ترانسفر</option>
+        <option value="بسته‌بندی" ${p&&p.materialType==='بسته‌بندی'?'selected':''}>بسته‌بندی (کارتن/نایلون/...)</option>
+        <option value="بلور/سرامیک خام" ${p&&p.materialType==='بلور/سرامیک خام'?'selected':''}>بلور/سرامیک خام</option>
+        <option value="سایر" ${p&&p.materialType==='سایر'?'selected':''}>سایر</option>
+      </select>
+      <label>واحد شمارش</label>
+      <input id="pf-unitname" value="${p && p.unitName ? esc(p.unitName) : 'عدد'}">
+    </div>
+    <div class="row">
+      <div><label>قیمت فروش (تک)</label><input id="pf-price" inputmode="decimal" value="${p ? p.unitPrice || '' : ''}"></div>
+      <div><label>قیمت خرید/تمام‌شده</label><input id="pf-cost" inputmode="decimal" value="${p ? p.costPrice || '' : ''}"></div>
+    </div>
+    <label>کد (اختیاری)</label><input id="pf-code" value="${p ? esc(p.code||'') : ''}">
+    <button class="btn btn-primary btn-block" onclick="saveProduct()">ثبت</button>
+    ${p ? `<button class="btn btn-danger btn-block" onclick="deleteProduct(${p.id})">حذف کالا</button>` : ''}
+    <button class="btn btn-outline btn-block" onclick="closeModal()">انصراف</button>
+  `;
+  document.getElementById('form-modal').classList.add('show');
+}
+
+function quickAddChildCategory() {
+  const sel = document.getElementById('pf-cat');
+  const parentId = sel && sel.value ? Number(sel.value) : null;
+  if (!parentId) { showToast('اول یک دسته را در لیست انتخاب کنید', 'error'); return; }
+  const parent = catGet(parentId);
+  showPrompt(`افزودن زیرمجموعه به «${parent ? parent.name : ''}»`, '', (name) => {
+    const newCat = { id: db.nextCategoryId++, name, parentId };
+    db.categoryTree.push(newCat);
+    saveDB();
+    if (sel) { sel.innerHTML = catOptionsHTML(newCat.id); sel.value = newCat.id; }
+    showToast('زیرمجموعه ساخته و انتخاب شد', 'success');
+  });
+}
+
+function quickAddRootCategory() {
+  showPrompt('نام دسته اصلی جدید (مثلاً استکان یا لیوان)', '', (name) => {
+    const newCat = { id: db.nextCategoryId++, name, parentId: null };
+    db.categoryTree.push(newCat);
+    saveDB();
+    const sel = document.getElementById('pf-cat');
+    if (sel) { sel.innerHTML = catOptionsHTML(newCat.id); sel.value = newCat.id; }
+    showToast('دسته اصلی ساخته و انتخاب شد', 'success');
+  });
+}
 </script>
-  // ==================== نسخه ۶.۲: نام خودکار + ساخت سریع دسته ====================
+// ==================== نسخه ۶.۲: نام خودکار + ساخت سریع دسته ====================
+  </script>
 function showProductForm(id = null) {
   editingProductId = id;
   const p = id ? db.products.find(x => x.id === id) : null;
