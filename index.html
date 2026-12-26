@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>حساب و انبار کارگاه</title>
+<style>
+:root{--bg:#edf0f4;--card:#fff;--ink:#1c2430;--ink2:#667282;--line:#e0e5ec;--blue:#1d5f8b;--ember:#e0572f;--ok:#237a4b;--bad:#b83227;--warn:#b7791f;--soft:#f4f6f9;--head:#1c2430;--headink:#f3f5f8;--nav:#fff;--sh:0 1px 2px rgba(20,30,45,.06),0 4px 14px rgba(20,30,45,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--card:#181e26;--ink:#e7ebf1;--ink2:#8d99a8;--line:#27303b;--blue:#66aee0;--ember:#ff7f56;--ok:#4cc184;--bad:#ff6d5e;--warn:#f2b44d;--soft:#1f2631;--head:#0b0f14;--headink:#e7ebf1;--nav:#131920;--sh:none}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Tahoma,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow:hidden;display:flex;flex-direction:column}
+.top{background:var(--head);color:var(--headink);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));box-shadow:inset 0 -3px 0 var(--ember)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+.brand-name{font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:6px}
+.top .icon-btn{background:rgba(255,255,255,.1);color:var(--headink)}
+#app{flex:1;overflow-y:auto;padding:14px 14px 100px;-webkit-overflow-scrolling:touch}
+.page{display:none}.page.active{display:block}
+h1{font-size:1.3rem;font-weight:800}
+h3{font-size:.95rem;font-weight:800;margin-bottom:8px}
+h3.sec{margin:16px 2px 8px;color:var(--ink2);font-size:.88rem}
+.greet{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 12px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+label{display:block;font-size:.8rem;color:var(--ink2);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;font-size:.95rem;margin-bottom:6px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:var(--card)}
+input:disabled,select:disabled{opacity:.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.span2{grid-column:span 2}
+.inline{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.inline select{flex:1;min-width:120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;margin:4px 0;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-block{width:100%}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-ghost{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-lg{min-height:52px;font-size:1rem}
+.btn-sm{min-height:36px;padding:6px 10px;font-size:.84rem}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:0;background:rgba(127,127,127,.14);color:inherit;font:inherit;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.icon-btn.danger{background:rgba(184,50,39,.12);color:var(--bad)}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px;box-shadow:var(--sh);overflow-x:auto}
+.seg.wrap{flex-wrap:wrap;overflow:visible}
+.seg button{flex:1;min-width:max-content;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.86rem;font-weight:700;padding:8px 10px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--card)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.kpi small{color:var(--ink2);font-size:.78rem;display:block}
+.kpi b{font-size:1.02rem;display:block;margin-top:2px;word-break:break-word}
+.pos{color:var(--ok)!important}.neg{color:var(--bad)!important}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center}
+.tile b{display:block;font-size:1.05rem}.tile small{color:var(--ink2);font-size:.74rem}
+.row-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.row-line:last-child{border-bottom:0}
+.row-line.grand{font-weight:800;font-size:1rem;border-top:2px solid var(--line);margin-top:4px}
+.alert{background:rgba(184,50,39,.09);color:var(--bad);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:.86rem}
+.ok-note{color:var(--ok);font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.item{background:var(--card);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--sh);cursor:pointer}
+.item.col{flex-direction:column;align-items:stretch;cursor:default}
+.item-main{min-width:0;flex:1}
+.item-main b{display:block;word-break:break-word}
+.item-main small{display:block;color:var(--ink2);font-size:.8rem}
+.amt{font-weight:800;white-space:nowrap;font-size:.92rem}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.pc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chip{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--ink2);margin-right:4px}
+.chip.warn{background:rgba(183,121,31,.15);color:var(--warn)}
+.prices{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;margin:6px 0}
+.stk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--soft);border-radius:12px;padding:8px 4px;margin-top:6px;text-align:center}
+.stk-grid small{display:block;font-size:.66rem;color:var(--ink2)}
+.stk-grid b{font-size:.88rem}
+.small{font-size:.8rem;color:var(--ink2);line-height:1.7}
+.muted{color:var(--ink2)}
+.hint{background:rgba(29,95,139,.1);color:var(--blue);padding:10px;border-radius:12px;font-size:.86rem;margin-bottom:8px}
+.info{background:var(--soft);padding:10px;border-radius:12px;font-size:.9rem;margin-bottom:8px}
+.irow{background:var(--soft);border-radius:14px;padding:10px;margin-bottom:8px}
+.irow-top{display:flex;gap:6px;align-items:center;margin-bottom:4px}.irow-top select{margin:0}
+.line-total{align-self:end;font-weight:800;font-size:.9rem;padding:8px 4px;text-align:left}
+.totals{background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:10px}
+.brow{display:flex;gap:6px;margin-bottom:6px;align-items:center}.brow .bp{flex:2;margin:0}.brow .bq{flex:1;margin:0}
+.chips-check{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:6px 10px;border-radius:99px;margin:0;color:var(--ink);font-size:.86rem}
+.chk input{width:auto;margin:0}
+.sec-title{font-weight:800;margin:12px 0 6px}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--ink2);font-weight:700}
+.balbig{font-size:1.1rem;font-weight:800;margin:8px 0 12px}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.empty{text-align:center;color:var(--ink2);padding:22px 10px;font-size:.9rem}
+.sub{background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:50}
+.bottom-nav button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.72rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;cursor:pointer}
+.bottom-nav .ic{font-size:1.25rem;line-height:1}
+.bottom-nav button.on{color:var(--blue)}
+.overlay{position:fixed;inset:0;background:rgba(8,12,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.overlay.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:580px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
+.sheet.small{margin:auto;border-radius:20px;width:calc(100% - 28px);max-width:420px;max-height:none}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 6px;font-weight:800;font-size:1.02rem}
+.sheet-body{padding:6px 14px;overflow-y:auto;flex:1}
+.sheet-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+#confirm{z-index:200}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:12px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:300;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1}
+.toast.error{background:var(--bad);color:#fff}.toast.ok{background:var(--ok);color:#fff}
+.hidden{display:none!important}
+.logo-prev{max-width:90px;border-radius:12px;display:block;margin:6px 0}
+.logo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.danger-zone{border:1.5px solid rgba(184,50,39,.35)}
+.print{background:#fff;color:#000;padding:14px;border-radius:12px;font-size:.85rem}
+.print .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #1d5f8b;padding-bottom:8px;margin-bottom:10px}
+.print .ph img{max-width:60px;max-height:60px;margin-left:8px}
+.print .ph-left{text-align:left}
+.print table{margin:10px 0}
+.print th,.print td{border:1px solid #bbb;padding:5px;text-align:center}
+.print th{background:#eee;color:#000}
+.print .ptot{text-align:left;margin-top:8px}
+.node{margin:0 0 8px 0;padding-right:10px;border-right:2px solid var(--line)}
+.node-head{display:flex;align-items:center;gap:8px;padding:8px 2px;cursor:pointer;flex-wrap:wrap}
+.node-head b{font-size:.95rem}
+.caret{color:var(--blue);font-size:.9rem;width:12px}
+.node-actions{margin:0 0 8px 0;justify-content:flex-start}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:0 0 auto;display:inline-block}
+.bottom-nav .ic svg.i{width:22px;height:22px}
+svg.caret{width:14px;height:14px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s;flex:0 0 auto}
+svg.caret.open{transform:rotate(-90deg)}
+svg.mark{width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h6"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.3-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.5 1.4 5 4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M6 17H4v-6h16v6h-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-app" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#1c2430"/><path d="M28 58h72c0 22-14 36-36 36S28 80 28 58z" fill="#e0572f"/><rect x="22" y="50" width="84" height="10" rx="5" fill="#f3f5f8"/><path d="M46 40c0-8 6-10 6-18M64 40c0-8 6-10 6-18M82 40c0-8 6-10 6-18" stroke="#8fb9d6" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="brand"><svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><use href="#i-app"/></svg><div class="brand-name" id="brand">حساب و انبار کارگاه</div></div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="go('reports')" title="گزارش‌ها" aria-label="گزارش‌ها"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></button>
+    <button class="icon-btn" onclick="go('settings')" title="تنظیمات" aria-label="تنظیمات"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+
+<main id="app">
+  <section class="page" id="pg-home"></section>
+  <section class="page" id="pg-invoices"></section>
+  <section class="page" id="pg-workshop"></section>
+  <section class="page" id="pg-products"></section>
+  <section class="page" id="pg-parties"></section>
+  <section class="page" id="pg-reports"></section>
+  <section class="page" id="pg-settings"></section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-nav="home"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span>داشبورد</button>
+  <button data-nav="invoices"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-invoice"/></svg></span>فاکتور</button>
+  <button data-nav="workshop"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-fire"/></svg></span>کارگاه</button>
+  <button data-nav="products"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span>کالاها</button>
+  <button data-nav="parties"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>حساب‌ها</button>
+</nav>
+
+<div class="overlay" id="modal">
+  <div class="sheet">
+    <div class="sheet-head"><span id="m-title"></span><button class="icon-btn" onclick="closeModal()" aria-label="بستن"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body" id="m-body"></div>
+    <div class="sheet-foot" id="m-foot"></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirm">
+  <div class="sheet small">
+    <div class="sheet-body">
+      <p id="c-msg" style="margin:6px 0 10px;font-weight:700"></p>
+      <input id="c-input" class="hidden" autocomplete="off">
+    </div>
+    <div class="sheet-foot">
+      <button id="c-ok" class="btn btn-primary btn-block">تأیید</button>
+      <button id="c-cancel" class="btn btn-ghost btn-block">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== ثابت‌ها و ابزارهای پایه ========== */
+const KEY='kargah_v10', OLD_KEY='hesab_kargah_v5', OLD_BIZ='hesab_kargah_biz_v5', OLD_CUR='hesab_kargah_cur_v5';
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toFa=s=>String(s).replace(/\d/g,d=>FA[d]);
+function faNum(n,dec=0){const v=Number(n);if(!isFinite(v))return '۰';return toFa(v.toLocaleString('en-US',{maximumFractionDigits:dec}));}
+function enNum(s){return String(s==null?'':s).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،\s]/g,'').replace(/٫/g,'.');}
+function parseNum(s){const n=parseFloat(enNum(s));return isFinite(n)?n:0;}
+const curLbl=()=>db.currency==='rial'?'ریال':'تومان';
+const money=n=>faNum(Math.round(Number(n)||0))+' '+curLbl();
+const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'fa');
+const rl=(l,v,c='')=>`<div class="row-line"><span>${l}</span><b class="${c}">${v}</b></div>`;
+
+/* تاریخ شمسی */
+function g2j(gy,gm,gd){
+  const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let jy=gy<=1600?0:979; const y2=gy<=1600?gy-621:gy-1600;
+  let days=365*y2+Math.floor((y2+3)/4)-Math.floor((y2+99)/100)+Math.floor((y2+399)/400)-80+gd+gdm[gm-1];
+  if(gm>2&&((gy%4===0&&gy%100!==0)||gy%400===0)) days++;
+  jy+=33*Math.floor(days/12053); days%=12053;
+  jy+=4*Math.floor(days/1461); days%=1461;
+  if(days>365){jy+=Math.floor((days-1)/365); days=(days-1)%365;}
+  const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);
+  const jd=1+(days<186?days%31:(days-186)%30);
+  return [jy,jm,jd];
+}
+function j2g(jy,jm,jd){
+  let gy=jy<=979?621:1600; jy-=jy<=979?0:979;
+  let days=365*jy+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+78+jd+((jm<7)?(jm-1)*31:((jm-7)*30)+186);
+  gy+=400*Math.floor(days/146097); days%=146097;
+  if(days>36524){gy+=100*Math.floor(--days/36524); days%=36524; if(days>=365) days++;}
+  gy+=4*Math.floor(days/1461); days%=1461;
+  if(days>365){gy+=Math.floor((days-1)/365); days=(days-1)%365;}
+  const sal=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  let d=days+1, gm=0;
+  for(gm=0;gm<13&&d>sal[gm];gm++) d-=sal[gm];
+  return [gy,gm,d];
+}
+function isoToJ(iso){const [y,m,d]=iso.split('-').map(Number);return g2j(y,m,d);}
+function jStr(iso){if(!iso)return '';const [y,m,d]=isoToJ(iso);return toFa(`${y}/${pad(m)}/${pad(d)}`);}
+function todayISO(){const n=new Date();return `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;}
+const todayJ=()=>jStr(todayISO());
+function parseJ(str){
+  const p=enNum(str).split(/[\/\-.]/).map(x=>parseInt(x,10));
+  if(p.length!==3||p.some(isNaN)) return null;
+  let [y,m,d]=p; if(y<100) y+=1400;
+  if(m<1||m>12||d<1||d>31||(m>6&&d>30)) return null;
+  const [gy,gm,gd]=j2g(y,m,d);
+  return `${gy}-${pad(gm)}-${pad(gd)}`;
+}
+function jField(id,iso){
+  return `<div class="inline"><input id="${id}" value="${iso?jStr(iso):todayJ()}" inputmode="numeric" placeholder="۱۴۰۵/۰۱/۰۱" style="flex:1;margin:0"><button type="button" class="btn btn-ghost btn-sm" onclick="$('${id}').value=todayJ()">امروز</button></div>`;
+}
+const jIn=id=>parseJ($(id).value);
+function presetRange(p){
+  if(p==='all') return {from:null,to:null};
+  const [jy,jm]=isoToJ(todayISO());
+  if(p==='year') return {from:parseJ(`${jy}/1/1`),to:'9999-12-31'};
+  return {from:parseJ(`${jy}/${jm}/1`),to:'9999-12-31'};
+}
+const inR=(iso,r)=>!!iso&&(!r.from||iso>=r.from)&&(!r.to||iso<=r.to);
+
+/* ========== پیام‌ها و پنجره‌ها ========== */
+let toastT;
+function toast(msg,type=''){const t=$('toast');t.textContent=msg;t.className='toast show '+type;clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',2600);}
+function openModal(title,body,foot=''){$('m-title').textContent=title;$('m-body').innerHTML=body;$('m-foot').innerHTML=foot;$('m-body').scrollTop=0;$('modal').classList.add('show');}
+function closeModal(){$('modal').classList.remove('show');}
+function ask(msg,{ok='تأیید',danger=false,input=null}={}){
+  return new Promise(res=>{
+    $('c-msg').textContent=msg;
+    const inp=$('c-input');
+    if(input){inp.classList.remove('hidden');inp.value=input.value||'';inp.placeholder=input.placeholder||'';}
+    else inp.classList.add('hidden');
+    const okb=$('c-ok'), cb=$('c-cancel');
+    okb.textContent=ok; okb.className='btn btn-block '+(danger?'btn-danger':'btn-primary');
+    const done=v=>{$('confirm').classList.remove('show');okb.onclick=null;cb.onclick=null;inp.onkeydown=null;res(v);};
+    okb.onclick=()=>{
+      if(input){const v=inp.value.trim(); if(!v){toast('متن خالی است','error');return;} done(v);}
+      else done(true);
+    };
+    cb.onclick=()=>done(input?null:false);
+    if(input) inp.onkeydown=e=>{if(e.key==='Enter') okb.onclick();};
+    $('confirm').classList.add('show');
+    if(input) setTimeout(()=>inp.focus(),80);
+  });
+}
+</script>
+<script>
+/* ========== مدل داده ========== */
+const ARR=['products','categoryTree','parties','invoices','payments','expenses','transfers','firings','bundles','packings','wastes','adjustments'];
+const PT_LBL={customer:'مشتری',supplier:'تأمین‌کننده',contractor:'پیمانکار ترانسفر',partner:'همکار فروش'};
+const INV_LBL={sale:'فاکتور فروش',purchase:'فاکتور خرید',sale_return:'برگشت از فروش',purchase_return:'برگشت از خرید'};
+const S={dash:'month',inv:'sale',ws:'transfer',ptab:'product',pq:'',pt:'all',rep:'profit',repP:'month',rf:'',rt:'',invType:'sale',adjPid:null};
+let db=null, C=null;
+
+function blankDB(){
+  return {products:[],categoryTree:[],productTypes:['بلور','سرامیک','چینی','کریستال'],parties:[],invoices:[],payments:[],expenses:[],transfers:[],firings:[],bundles:[],packings:[],wastes:[],adjustments:[],
+    expenseCategories:['دستمزد ترانسفر','دستمزد کوره/پخت','دستمزد بسته‌بندی','برق و گاز کوره','کرایه حمل','خرید ترانسفر','اجاره کارگاه','خوراک و متفرقه'],
+    biz:{name:'',phone:'',address:'',logo:''},currency:'toman',nextId:1,nextCode:1001};
+}
+function normalize(d){
+  const b=blankDB(); const o={...b,...d};
+  ARR.forEach(k=>{if(!Array.isArray(o[k])) o[k]=[];});
+  o.biz={...b.biz,...(o.biz||{})};
+  if(!Array.isArray(o.productTypes)) o.productTypes=b.productTypes;
+  if(!Array.isArray(o.expenseCategories)) o.expenseCategories=b.expenseCategories;
+  if(o.currency!=='rial') o.currency='toman';
+  if(Array.isArray(d.categories)) d.categories.forEach(n=>{
+    if(typeof n==='string'&&n.trim()&&!o.categoryTree.some(c=>c.name===n&&!c.parentId)) o.categoryTree.push({id:null,name:n,parentId:null});
+  });
+  let max=0;
+  ARR.forEach(k=>o[k].forEach(x=>{if(typeof x.id==='number'&&x.id>max) max=x.id;}));
+  o.categoryTree.forEach(c=>{if(c.id==null) c.id=++max;});
+  o.products=o.products.map(p=>{
+    const q={kind:'product',categoryId:null,types:[],code:'',unitPrice:0,costPrice:0,dozenQty:6,cartonQty:72,dozenPrice:0,cartonPrice:0,isCombined:false,bundleItems:[],materialType:'',unitName:'عدد',minStock:0,...p};
+    if(!Array.isArray(q.types)) q.types=p.type?[p.type]:[];
+    if(p.subCategory&&p.categoryId===undefined){
+      let c=o.categoryTree.find(x=>x.name===p.subCategory&&!x.parentId);
+      if(!c){c={id:++max,name:p.subCategory,parentId:null};o.categoryTree.push(c);}
+      q.categoryId=c.id;
+    }
+    delete q.type; delete q.subCategory;
+    if(!Array.isArray(q.bundleItems)) q.bundleItems=[];
+    return q;
+  });
+  o.nextId=Math.max(Number(o.nextId)||1,max+1);
+  o.nextCode=Math.max(Number(o.nextCode)||1001,1001);
+  return o;
+}
+function loadDB(){
+  let raw=null; try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(raw){
+    try{db=normalize(JSON.parse(raw));return null;}
+    catch(e){try{localStorage.setItem(KEY+'_bak',raw);}catch(_){} db=blankDB();return 'broken';}
+  }
+  let old=null; try{old=localStorage.getItem(OLD_KEY);}catch(e){}
+  if(old){
+    try{
+      db=normalize(JSON.parse(old));
+      const b=JSON.parse(localStorage.getItem(OLD_BIZ)||'null'); if(b) db.biz={...db.biz,...b};
+      db.currency=localStorage.getItem(OLD_CUR)||'toman';
+      return 'migrated';
+    }catch(e){db=blankDB();return null;}
+  }
+  db=blankDB(); return null;
+}
+function saveDB(){
+  C=null;
+  try{localStorage.setItem(KEY,JSON.stringify(db));}
+  catch(e){toast('حافظه گوشی پر است. یک فایل پشتیبان بگیرید','error');}
+}
+function genId(){return db.nextId++;}
+function genCode(p){return p+'-'+(db.nextCode++);}
+const prodOf=id=>db.products.find(p=>p.id===id);
+const isMat=p=>!!p&&p.kind==='material';
+const partyName=id=>{const p=db.parties.find(x=>x.id===id);return p?p.name:'نامشخص';};
+const unitN=t=>t==='dozen'?'دست':t==='carton'?'کارتن':'عدد';
+
+/* ========== قیمت، واحد و جمع فاکتور ========== */
+function unitFactor(p,unit){
+  if(!p||isMat(p)) return 1;
+  if(unit==='dozen') return p.dozenQty||6;
+  if(unit==='carton') return p.cartonQty||72;
+  return 1;
+}
+function priceFor(p,unit,purchase){
+  if(!p) return 0;
+  const base=purchase?(p.costPrice||p.unitPrice||0):(p.unitPrice||0);
+  if(isMat(p)||unit==='piece') return base;
+  if(!purchase){const sp=unit==='dozen'?p.dozenPrice:p.cartonPrice; if(sp>0) return sp;}
+  return base*unitFactor(p,unit);
+}
+function formatStock(p,n){
+  if(isMat(p)) return faNum(n,2)+' '+(p.unitName||'عدد');
+  const dq=p.dozenQty||6, cq=p.cartonQty||72;
+  const parts=[faNum(n,2)+' عدد'];
+  if(dq>1&&Math.abs(n)>=dq) parts.push(faNum(Math.floor(n/dq))+' دست');
+  if(cq>1&&Math.abs(n)>=cq) parts.push(faNum(Math.floor(n/cq))+' کارتن');
+  return parts.join(' + ');
+}
+const lineTotal=it=>(Number(it.baseQty)||0)*(Number(it.basePrice)||0)*(1-(Number(it.discountPercent)||0)/100);
+const invTotal=inv=>Math.max(0,(inv.items||[]).reduce((s,it)=>s+lineTotal(it),0)-(Number(inv.totalDiscount)||0));
+const itemCost=it=>typeof it.costPrice==='number'?it.costPrice:(prodOf(it.productId)?.costPrice||0);
+function catPath(id){
+  const out=[]; let c=db.categoryTree.find(x=>x.id===id), g=0;
+  while(c&&g++<30){out.unshift(c.name); c=c.parentId?db.categoryTree.find(x=>x.id===c.parentId):null;}
+  return out.join(' › ');
+}
+function catOptions(sel){
+  let h='<option value="">— بدون دسته —</option>';
+  const walk=(pid,path)=>db.categoryTree.filter(c=>(c.parentId||null)===pid).forEach(c=>{
+    const pp=[...path,c.name];
+    h+=`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(pp.join(' › '))}</option>`;
+    walk(c.id,pp);
+  });
+  walk(null,[]); return h;
+}
+function unitSel(id){return `<select id="${id}"><option value="piece">عدد</option><option value="dozen">دست</option><option value="carton">کارتن</option></select>`;}
+
+/* ========== موجودی و حساب‌ها (محاسبه یکجا و کش‌شده) ========== */
+function computeBal(){
+  const B={};
+  const g=id=>B[id]||(B[id]={raw:0,contractor:0,readyFire:0,finished:0,waste:0,stock:0});
+  db.products.forEach(p=>g(p.id));
+  const deferred=[];
+  db.invoices.forEach(inv=>(inv.items||[]).forEach(it=>{
+    const p=prodOf(it.productId), q=Number(it.baseQty)||0, b=g(it.productId);
+    if(inv.type==='sale'&&p&&p.isCombined&&(p.bundleItems||[]).length&&!isMat(p)){deferred.push({p,q});return;}
+    if(isMat(p)){b.stock+=({purchase:1,purchase_return:-1,sale:-1,sale_return:1}[inv.type]||0)*q;return;}
+    if(inv.type==='purchase'||inv.type==='purchase_return'){
+      const s=inv.type==='purchase'?q:-q;
+      if(inv.purchaseStage==='finished') b.finished+=s; else b.raw+=s;
+    }
+    else if(inv.type==='sale') b.finished-=q;
+    else if(inv.type==='sale_return') b.finished+=q;
+  }));
+  db.transfers.forEach(t=>{
+    const sent=Number(t.sentBaseQty)||0, b=g(t.productId);
+    if(t.sent!==false){b.raw-=sent; b.contractor+=sent;}
+    const tq=Number(t.transferQty)||0; if(t.transferProductId&&tq) g(t.transferProductId).stock-=tq;
+    if(t.returned){
+      const good=Number(t.returnedGoodQty)||0, brk=Number(t.returnedBrokenQty)||0;
+      b.contractor-=good+brk; b.readyFire+=good; b.waste+=brk;
+    }
+  });
+  db.firings.forEach(f=>{
+    const b=g(f.productId), inp=Number(f.inputBaseQty)||0;
+    if(f.sourceStage==='raw') b.raw-=inp; else b.readyFire-=inp;
+    b.finished+=Number(f.goodBaseQty)||0; b.waste+=Number(f.brokenBaseQty)||0;
+  });
+  db.bundles.forEach(bn=>{
+    g(bn.productId).finished+=Number(bn.qty)||0;
+    (bn.components||[]).forEach(c=>{g(c.productId).finished-=Number(c.qty)||0;});
+  });
+  deferred.forEach(({p,q})=>{
+    const b=g(p.id);
+    const fromSet=Math.max(0,Math.min(q,b.finished));
+    b.finished-=fromSet;
+    const rest=q-fromSet;
+    if(rest>0) p.bundleItems.forEach(bi=>{g(bi.productId).finished-=rest*(Number(bi.qty)||0);});
+  });
+  db.wastes.forEach(w=>{
+    const b=g(w.productId), q=Number(w.baseQty)||0;
+    if(w.stage==='raw') b.raw-=q; else if(w.stage==='readyFire') b.readyFire-=q; else b.finished-=q;
+    b.waste+=q;
+  });
+  db.packings.forEach(k=>{if(k.cartonProductId) g(k.cartonProductId).stock-=Number(k.cartonCountMat)||0;});
+  db.adjustments.forEach(a=>{
+    const b=g(a.productId), d=Number(a.diff)||0;
+    if(isMat(prodOf(a.productId))) b.stock+=d;
+    else if(a.stage==='raw') b.raw+=d; else if(a.stage==='readyFire') b.readyFire+=d; else b.finished+=d;
+  });
+  db.products.forEach(p=>{const b=B[p.id]; if(!isMat(p)) b.stock=b.raw+b.contractor+b.readyFire+b.finished;});
+  return B;
+}
+function tPaidLog(t){
+  if(Array.isArray(t.paidLog)) return t.paidLog;
+  return Number(t.wagePaid)?[{date:t.date,amount:Number(t.wagePaid)}]:[];
+}
+/* هر رویداد حساب طرف حساب؛ مثبت = طلب ما، منفی = بدهی ما */
+function partyEvents(id){
+  const ev=[];
+  db.invoices.forEach(inv=>{
+    if(inv.partyId!==id) return;
+    const t=invTotal(inv), s={sale:1,sale_return:-1,purchase:-1,purchase_return:1}[inv.type]||0;
+    ev.push({date:inv.date,desc:`${INV_LBL[inv.type]} ${inv.code||''}`,amt:t,delta:s*t});
+  });
+  db.payments.forEach(p=>{
+    if(p.partyId!==id) return;
+    const a=Number(p.amount)||0;
+    ev.push({date:p.date,desc:(p.type==='receive'?'دریافت وجه':'پرداخت وجه')+(p.note?' - '+p.note:''),amt:a,delta:p.type==='receive'?-a:a});
+  });
+  db.transfers.forEach(t=>{
+    if(t.contractorId!==id) return;
+    if(t.returned){const acc=Number(t.wageTotal)||0; if(acc) ev.push({date:t.returnDate||t.date,desc:`دستمزد ترانسفر ${t.code||''}`,amt:acc,delta:-acc});}
+    tPaidLog(t).forEach(x=>{const a=Number(x.amount)||0; if(a) ev.push({date:x.date,desc:`پرداخت دستمزد ${t.code||''}`,amt:a,delta:a});});
+  });
+  db.expenses.forEach(e=>{
+    if(e.partyId!==id||e.paid) return;
+    const a=Number(e.amount)||0;
+    ev.push({date:e.date,desc:`هزینه پرداخت‌نشده: ${e.category}`,amt:a,delta:-a});
+  });
+  ev.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  return ev;
+}
+function computePartyBal(){
+  const P={};
+  db.parties.forEach(p=>{P[p.id]=partyEvents(p.id).reduce((s,e)=>s+e.delta,0);});
+  return P;
+}
+function availFor(pid,B){
+  const p=prodOf(pid), b=B[pid]||{finished:0,stock:0};
+  if(isMat(p)) return b.stock;
+  if(p&&p.isCombined&&(p.bundleItems||[]).length){
+    let comp=Infinity;
+    p.bundleItems.forEach(bi=>{
+      const per=Number(bi.qty)||0; if(!per) return;
+      const cb=B[bi.productId];
+      comp=Math.min(comp,Math.floor((cb?cb.finished:0)/per));
+    });
+    return b.finished+(comp===Infinity?0:Math.max(0,comp));
+  }
+  return b.finished;
+}
+function calc(){
+  if(!C) C={bal:computeBal(),pb:computePartyBal()};
+  return C;
+}
+function balTxt(b){ if(Math.abs(b)<0.5) return 'تسویه'; return b>0?'طلب ما '+money(b):'بدهی ما '+money(-b); }
+
+/* ========== خلاصه مالی یک بازه ========== */
+function summarize(r){
+  const S2={sales:0,saleRet:0,purch:0,purRet:0,selfSales:0,partnerSales:0,cogs:0,expenses:0,wages:0,wasteVal:0,topMap:{}};
+  db.invoices.forEach(inv=>{
+    if(!inR(inv.date,r)) return;
+    const t=invTotal(inv);
+    if(inv.type==='sale'){S2.sales+=t; if(inv.sellerType==='partner') S2.partnerSales+=t; else S2.selfSales+=t;}
+    else if(inv.type==='sale_return') S2.saleRet+=t;
+    else if(inv.type==='purchase') S2.purch+=t;
+    else if(inv.type==='purchase_return') S2.purRet+=t;
+    (inv.items||[]).forEach(it=>{
+      const q=Number(it.baseQty)||0, cost=itemCost(it);
+      if(inv.type==='sale'){S2.cogs+=q*cost; S2.topMap[it.productId]=(S2.topMap[it.productId]||0)+q;}
+      else if(inv.type==='sale_return') S2.cogs-=q*cost;
+    });
+  });
+  db.expenses.forEach(e=>{if(inR(e.date,r)) S2.expenses+=Number(e.amount)||0;});
+  db.transfers.forEach(t=>{
+    if(t.returned&&inR(t.returnDate||t.date,r)){
+      S2.wages+=Number(t.wageTotal)||0;
+      S2.wasteVal+=(Number(t.returnedBrokenQty)||0)*(prodOf(t.productId)?.costPrice||0);
+    }
+  });
+  db.firings.forEach(f=>{if(inR(f.date,r)) S2.wasteVal+=(Number(f.brokenBaseQty)||0)*(prodOf(f.productId)?.costPrice||0);});
+  db.wastes.forEach(w=>{if(inR(w.date,r)) S2.wasteVal+=Number(w.cost)||0;});
+  S2.netSales=S2.sales-S2.saleRet;
+  S2.netPurch=S2.purch-S2.purRet;
+  S2.grossProfit=S2.netSales-S2.cogs;
+  S2.netProfit=S2.grossProfit-S2.expenses-S2.wages-S2.wasteVal;
+  S2.top=Object.entries(S2.topMap).map(([id,q])=>({p:prodOf(Number(id)),q})).filter(x=>x.p).sort((a,b)=>b.q-a.q).slice(0,5);
+  return S2;
+}
+function renderCur(){RENDER[curPage]();}
+</script>
+<script>
+/* ========== ناوبری ========== */
+let curPage='home';
+const RENDER={};
+function go(p){
+  curPage=p;
+  ['home','invoices','workshop','products','parties','reports','settings'].forEach(x=>$('pg-'+x).classList.toggle('active',x===p));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===p));
+  $('app').scrollTop=0;
+  RENDER[p]();
+}
+function updateBrand(){$('brand').textContent=db.biz.name||'حساب و انبار کارگاه';}
+
+/* ========== داشبورد ========== */
+RENDER.home=function renderHome(){
+  const r=presetRange(S.dash), s=summarize(r), {bal,pb}=calc();
+  let recv=0,pay=0;
+  Object.values(pb).forEach(v=>{if(v>0) recv+=v; else pay-=v;});
+  const tot={raw:0,contractor:0,readyFire:0,finished:0,waste:0};
+  const alerts=[];
+  db.products.forEach(p=>{
+    const b=bal[p.id]; if(!b) return;
+    const mat=isMat(p);
+    Object.keys(tot).forEach(k=>{if(!mat) tot[k]+=b[k];});
+    const main=mat?b.stock:b.finished, nm=esc(p.name);
+    if(main<0) alerts.push(`موجودی منفی «${nm}» (${faNum(main,2)})`);
+    else if(p.minStock>0&&main<=p.minStock) alerts.push(`«${nm}» به حداقل موجودی رسید (${faNum(main,2)})`);
+    if(!mat&&b.contractor>0) alerts.push(`${faNum(b.contractor,2)} عدد «${nm}» نزد ترانسفر است`);
+    if(!mat&&b.raw<0) alerts.push(`خام «${nm}» منفی است`);
+  });
+  const unpaid=db.expenses.filter(e=>!e.paid).length;
+  if(unpaid) alerts.push(`${faNum(unpaid)} هزینه پرداخت‌نشده دارید`);
+  const kpi=(l,v,c='')=>`<div class="kpi"><small>${l}</small><b class="${c}">${v}</b></div>`;
+  const tile=(l,v,c='')=>`<div class="tile"><b class="${c}">${faNum(v,2)}</b><small>${l}</small></div>`;
+  $('pg-home').innerHTML=`
+    <div class="greet"><div><h1>داشبورد</h1><small class="muted">امروز ${todayJ()}</small></div></div>
+    <div class="seg">${[['month','این ماه'],['year','امسال'],['all','کل دوره']].map(([k,l])=>`<button class="${S.dash===k?'on':''}" onclick="S.dash='${k}';renderHome()">${l}</button>`).join('')}</div>
+    <div class="kpis">
+      ${kpi('فروش خالص',money(s.netSales))}
+      ${kpi('سود تقریبی',money(s.netProfit),s.netProfit>=0?'pos':'neg')}
+      ${kpi('هزینه‌ها',money(s.expenses))}
+      ${kpi('خرید خالص',money(s.netPurch))}
+    </div>
+    <div class="quick">
+      <button class="btn btn-primary" onclick="openInvForm('sale')">+ فروش</button>
+      <button class="btn btn-ghost" onclick="openWork('firing')">+ ثبت پخت</button>
+      <button class="btn btn-ghost" onclick="openWork('transfer')">+ ترانسفر</button>
+      <button class="btn btn-ghost" onclick="openExpense()">+ هزینه</button>
+    </div>
+    <div class="card"><h3>حساب‌ها</h3>
+      ${rl('طلب از طرف‌ها',money(recv),'pos')}
+      ${rl('بدهی ما به طرف‌ها',money(pay),'neg')}
+      ${rl('فروش خودم / همکار',money(s.selfSales)+' / '+money(s.partnerSales))}
+    </div>
+    <div class="card"><h3>موجودی کارگاه</h3>
+      <div class="tiles">${tile('خام',tot.raw)}${tile('نزد ترانسفر',tot.contractor)}${tile('آماده پخت',tot.readyFire)}${tile('آماده فروش',tot.finished)}${tile('ضایعات',tot.waste,'neg')}</div>
+    </div>
+    <div class="card"><h3>هشدارها</h3>
+      ${alerts.length?alerts.slice(0,10).map(a=>`<div class="alert">${a}</div>`).join(''):'<div class="ok-note">همه‌چیز مرتب است.</div>'}
+    </div>
+    <div class="card"><h3>پرفروش‌ترین کالاها</h3>
+      ${s.top.length?s.top.map(x=>rl(esc(x.p.name),faNum(x.q,2)+' عدد')).join(''):'<div class="empty">هنوز فروشی ثبت نشده</div>'}
+    </div>`;
+};
+function openWork(tab){S.ws=tab;go('workshop');}
+
+/* ========== فاکتورها ========== */
+RENDER.invoices=function renderInvoices(){
+  const t=S.inv;
+  let items=db.invoices.filter(i=>t==='sale'?i.type==='sale':t==='purchase'?i.type==='purchase':(i.type==='sale_return'||i.type==='purchase_return'));
+  items.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+  const newBtn=t==='purchase'?'purchase':t==='returns'?'sale_return':'sale';
+  const newLbl=t==='purchase'?'+ فاکتور خرید':t==='returns'?'+ برگشت از فروش':'+ فاکتور فروش';
+  $('pg-invoices').innerHTML=`
+    <div class="greet"><h1>فاکتورها</h1></div>
+    <div class="seg">${[['sale','فروش'],['purchase','خرید'],['returns','برگشتی']].map(([k,l])=>`<button class="${t===k?'on':''}" onclick="S.inv='${k}';renderInvoices()">${l}</button>`).join('')}</div>
+    <div class="quick">
+      <button class="btn btn-primary" onclick="openInvForm('${newBtn}')">${newLbl}</button>
+      ${t==='returns'?`<button class="btn btn-ghost" onclick="openInvForm('purchase_return')">+ برگشت از خرید</button>`:''}
+    </div>
+    <div class="list">${items.length?items.map(inv=>`
+      <div class="item" onclick="showInvoice(${inv.id})">
+        <div class="item-main"><b>${INV_LBL[inv.type]} ${esc(inv.code||'')}</b><small>${esc(partyName(inv.partyId))} · ${jStr(inv.date)}${inv.sellerType==='partner'?' · همکار':''}</small></div>
+        <div class="amt">${money(invTotal(inv))}</div>
+      </div>`).join(''):'<div class="empty">فاکتوری در این بخش نیست</div>'}</div>`;
+};
+
+function readRows(){
+  return [...document.querySelectorAll('#iv-items .irow')].map(r=>{
+    const p=prodOf(Number(r.querySelector('.it-prod').value));
+    let unit=r.querySelector('.it-unit').value;
+    if(isMat(p)) unit='piece';
+    return {p,pid:p?p.id:null,qty:parseNum(r.querySelector('.it-qty').value),unit,
+      price:parseNum(r.querySelector('.it-price').value),disc:parseNum(r.querySelector('.it-disc').value),lbl:r};
+  });
+}
+const isPurch=()=>S.invType==='purchase'||S.invType==='purchase_return';
+function addInvRow(it){
+  const div=document.createElement('div'); div.className='irow';
+  const opts=db.products.slice().sort(byName).map(p=>`<option value="${p.id}" ${it&&it.productId===p.id?'selected':''}>${esc(p.name)}${isMat(p)?' (ماده)':''}</option>`).join('');
+  const unit=it?it.unitType:'piece';
+  div.innerHTML=`
+    <div class="irow-top"><select class="it-prod"><option value="">— کالا —</option>${opts}</select>
+      <button class="icon-btn danger" onclick="this.closest('.irow').remove();recalcInv()" aria-label="حذف ردیف"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="grid3">
+      <div><label>تعداد</label><input class="it-qty" inputmode="decimal" value="${it?it.qty:1}"></div>
+      <div><label>واحد</label><select class="it-unit">
+        <option value="piece" ${unit==='piece'?'selected':''}>عدد</option>
+        <option value="dozen" ${unit==='dozen'?'selected':''}>دست</option>
+        <option value="carton" ${unit==='carton'?'selected':''}>کارتن</option></select></div>
+      <div><label>قیمت واحد</label><input class="it-price" inputmode="decimal" value="${it?it.pricePerUnit:''}"></div>
+    </div>
+    <div class="grid3">
+      <div><label>تخفیف ٪</label><input class="it-disc" inputmode="decimal" value="${it?(it.discountPercent||0):0}"></div>
+      <div class="line-total span2"></div>
+    </div>`;
+  $('iv-items').appendChild(div);
+  recalcInv();
+}
+function invRowChange(e){
+  const row=e.target.closest('.irow'); if(!row) return;
+  const p=prodOf(Number(row.querySelector('.it-prod').value));
+  if(e.target.classList.contains('it-prod')&&p&&isMat(p)) row.querySelector('.it-unit').value='piece';
+  if(e.target.classList.contains('it-prod')||e.target.classList.contains('it-unit')){
+    if(p) row.querySelector('.it-price').value=priceFor(p,row.querySelector('.it-unit').value,isPurch());
+  }
+  recalcInv();
+}
+function recalcInv(){
+  let gross=0;
+  const rows=readRows();
+  rows.forEach(x=>{
+    const lt=(x.p&&x.qty>0)?x.qty*x.price*(1-x.disc/100):0;
+    gross+=lt;
+    const el=x.lbl.querySelector('.line-total'); if(el) el.textContent=x.p?money(lt):'';
+  });
+  const box=$('iv-totals'); if(!box) return;
+  const dsc=parseNum($('iv-disc').value);
+  box.innerHTML=rl('جمع اقلام',money(gross))+rl('تخفیف کلی',money(dsc))+`<div class="row-line grand"><span>مبلغ نهایی</span><b>${money(Math.max(0,gross-dsc))}</b></div>`;
+}
+function openInvForm(type,id){
+  const inv=id?db.invoices.find(x=>x.id===id):null;
+  if(inv) type=inv.type;
+  S.invType=type;
+  const isSale=type==='sale'||type==='sale_return';
+  const partyOpts=db.parties.slice().sort(byName).map(p=>`<option value="${p.id}" ${inv&&inv.partyId===p.id?'selected':''}>${esc(p.name)} (${PT_LBL[p.type]})</option>`).join('');
+  const partnerOpts=db.parties.filter(p=>p.type==='partner').map(p=>`<option value="${p.id}" ${inv&&inv.partnerId===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+  openModal(`${inv?'ویرایش':'ثبت'} ${INV_LBL[type]}`,`
+    <label>طرف حساب</label>
+    <select id="iv-party"><option value="">— انتخاب کنید —</option>${partyOpts}</select>
+    <input id="iv-party-new" placeholder="یا نام طرف حساب جدید را بنویسید" autocomplete="off">
+    ${isSale?`<div class="grid2">
+      <div><label>فروشنده</label><select id="iv-seller" onchange="$('iv-partner').classList.toggle('hidden',this.value!=='partner')">
+        <option value="self">خودم</option><option value="partner">همکار فروش</option></select></div>
+      <div><label>همکار</label><select id="iv-partner" class="hidden"><option value="">— انتخاب —</option>${partnerOpts}</select></div>
+    </div>`:`<label>ورود کالا به</label><select id="iv-stage"><option value="raw">انبار خام</option><option value="finished">انبار آماده فروش</option></select>`}
+    <label>تاریخ (شمسی)</label>${jField('iv-date',inv?inv.date:null)}
+    <div class="sec-title">ردیف‌های کالا</div>
+    <div id="iv-items" onchange="invRowChange(event)" oninput="recalcInv()"></div>
+    <button class="btn btn-ghost btn-block" onclick="addInvRow()">+ افزودن ردیف</button>
+    <label>تخفیف کلی فاکتور (مبلغ)</label>
+    <input id="iv-disc" inputmode="decimal" value="${inv?(inv.totalDiscount||0):0}" oninput="recalcInv()">
+    <div id="iv-totals" class="totals"></div>`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="saveInv('${type}',${id||'null'})">ثبت فاکتور</button>
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+  if(inv){
+    if(isSale&&inv.sellerType){$('iv-seller').value=inv.sellerType; if(inv.sellerType==='partner') $('iv-partner').classList.remove('hidden');}
+    if(!isSale) $('iv-stage').value=inv.purchaseStage||'raw';
+    (inv.items||[]).forEach(it=>addInvRow(it));
+  } else addInvRow();
+  recalcInv();
+}
+async function saveInv(type,id){
+  const old=id?db.invoices.find(x=>x.id===id):null;
+  const isSale=type==='sale'||type==='sale_return';
+  const pid=Number($('iv-party').value)||null, newName=$('iv-party-new').value.trim();
+  if(!pid&&!newName){toast('طرف حساب را انتخاب یا وارد کنید','error');return;}
+  const date=jIn('iv-date');
+  if(!date){toast('تاریخ معتبر نیست؛ مثال: ۱۴۰۵/۰۴/۱۵','error');return;}
+  let sellerType='self', partnerId=null;
+  if(isSale&&$('iv-seller')){
+    sellerType=$('iv-seller').value;
+    if(sellerType==='partner'){
+      partnerId=Number($('iv-partner').value)||null;
+      if(!partnerId){toast('همکار فروش را انتخاب کنید','error');return;}
+    }
+  }
+  const rows=readRows().filter(x=>x.p&&x.qty>0);
+  if(!rows.length){toast('حداقل یک ردیف کالا لازم است','error');return;}
+  const items=rows.map(x=>{
+    const f=unitFactor(x.p,x.unit);
+    return {productId:x.pid,name:x.p.name,qty:x.qty,unitType:x.unit,baseQty:x.qty*f,basePrice:x.price/f,
+      pricePerUnit:x.price,discountPercent:x.disc,kind:x.p.kind,costPrice:x.p.costPrice||0};
+  });
+  if(type==='sale'){
+    const B=calc().bal, need={};
+    items.forEach(it=>{need[it.productId]=(need[it.productId]||0)+it.baseQty;});
+    const short=[];
+    Object.keys(need).forEach(k=>{
+      const id2=Number(k), p=prodOf(id2), b=B[id2]||{};
+      let avail=availFor(id2,B);
+      if(old&&old.type==='sale') (old.items||[]).forEach(oi=>{if(oi.productId===id2) avail+=Number(oi.baseQty)||0;});
+      if(need[k]>avail+1e-9) short.push(`${p.name} (موجود ${faNum(avail,2)})`);
+    });
+    if(short.length&&!(await ask(`موجودی کافی نیست: ${short.join('، ')}. با موجودی منفی ثبت شود؟`,{ok:'ثبت شود',danger:true}))) return;
+  }
+  let partyId=pid;
+  if(!partyId){
+    const np={id:genId(),name:newName,type:isSale?'customer':'supplier',phone:'',city:'',address:''};
+    db.parties.push(np); partyId=np.id;
+  }
+  const data={type,partyId,date,items,totalDiscount:parseNum($('iv-disc').value),sellerType,partnerId,
+    purchaseStage:(!isSale&&$('iv-stage'))?$('iv-stage').value:'raw'};
+  if(old) Object.assign(old,data);
+  else db.invoices.push({id:genId(),code:genCode({sale:'SL',purchase:'PR',sale_return:'RT',purchase_return:'RT'}[type]),...data});
+  saveDB(); closeModal(); renderCur(); toast('فاکتور ثبت شد','ok');
+}
+let lastPrint='';
+function showInvoice(id){
+  const inv=db.invoices.find(x=>x.id===id); if(!inv) return;
+  const p=db.parties.find(x=>x.id===inv.partyId), biz=db.biz;
+  const rows=(inv.items||[]).map((it,i)=>`<tr><td>${faNum(i+1)}</td><td>${esc(it.name)}</td><td>${faNum(it.qty,2)} ${unitN(it.unitType)}</td><td>${faNum(it.pricePerUnit)}</td><td>${faNum(lineTotal(it))}</td></tr>`).join('');
+  const area=`<div class="print" dir="rtl">
+    <div class="ph">${biz.logo?`<img src="${biz.logo}" alt="">`:''}
+      <div><b>${esc(biz.name||'کارگاه')}</b><div>${esc(biz.phone||'')}</div><div>${esc(biz.address||'')}</div></div>
+      <div class="ph-left"><b>${INV_LBL[inv.type]}</b><div>شماره: ${esc(inv.code||'-')}</div><div>تاریخ: ${jStr(inv.date)}</div></div></div>
+    <div>طرف حساب: <b>${esc(p?p.name:'-')}</b></div>
+    <table><tr><th>#</th><th>کالا</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr>${rows}</table>
+    <div class="ptot">تخفیف کلی: ${money(inv.totalDiscount||0)}<br><b>مبلغ نهایی: ${money(invTotal(inv))}</b></div></div>`;
+  lastPrint=area;
+  openModal(INV_LBL[inv.type],area,`
+    <button class="btn btn-primary btn-block" onclick="printHTML(lastPrint)"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg> چاپ / ذخیره PDF</button>
+    <button class="btn btn-ghost btn-block" onclick="shareInv(${id})"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg> ارسال (واتساپ و ...)</button>
+    <div class="grid2"><button class="btn btn-ghost" onclick="openInvForm('${inv.type}',${id})">ویرایش</button>
+    <button class="btn btn-danger" onclick="delRec('invoices',${id},'این فاکتور حذف شود؟')">حذف</button></div>`);
+}
+function printHTML(html){
+  const f=document.createElement('iframe');
+  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0';
+  document.body.appendChild(f);
+  const d=f.contentDocument;
+  d.open();
+  d.write(`<!DOCTYPE html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><style>
+    body{font-family:Tahoma,sans-serif;color:#000;padding:18px;font-size:13px}
+    .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #1d5f8b;padding-bottom:8px;margin-bottom:10px}
+    .ph img{max-width:60px;max-height:60px;margin-left:8px}.ph-left{text-align:left}
+    table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #bbb;padding:5px;text-align:center}th{background:#eee}
+    .ptot{text-align:left;margin-top:8px}</style></head><body>${html}</body></html>`);
+  d.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000);},300);
+}
+async function shareInv(id){
+  const inv=db.invoices.find(x=>x.id===id); if(!inv) return;
+  const biz=db.biz;
+  const lines=(inv.items||[]).map(it=>`• ${it.name}: ${faNum(it.qty,2)} ${unitN(it.unitType)} × ${faNum(it.pricePerUnit)} = ${faNum(lineTotal(it))}`).join('\n');
+  const txt=`${INV_LBL[inv.type]} ${inv.code||''}\n${biz.name||''}\nتاریخ: ${jStr(inv.date)}\nطرف حساب: ${partyName(inv.partyId)}\n\n${lines}\n\nمبلغ نهایی: ${money(invTotal(inv))}${biz.phone?'\n'+biz.phone:''}`;
+  if(navigator.share){
+    try{await navigator.share({title:INV_LBL[inv.type],text:txt});return;}
+    catch(e){if(e.name==='AbortError') return;}
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+async function delRec(col,id,msg){
+  if(!(await ask(msg,{ok:'حذف',danger:true}))) return;
+  const rec=db[col].find(x=>x.id===id);
+  if(col==='firings'&&rec&&rec.expenseId) db.expenses=db.expenses.filter(e=>e.id!==rec.expenseId);
+  db[col]=db[col].filter(x=>x.id!==id);
+  saveDB(); closeModal(); renderCur(); toast('حذف شد','ok');
+}
+</script>
+<script>
+/* ========== کارگاه ========== */
+RENDER.workshop=function renderWorkshop(){
+  const tabs=[['transfer','ترانسفر'],['firing','کوره'],['bundle','ست'],['pack','بسته‌بندی'],['waste','ضایعات']];
+  const fn={transfer:wsTransfer,firing:wsFiring,bundle:wsBundle,pack:wsPack,waste:wsWaste}[S.ws];
+  $('pg-workshop').innerHTML=`<div class="greet"><h1>عملیات کارگاه</h1></div>
+    <div class="seg">${tabs.map(([k,l])=>`<button class="${S.ws===k?'on':''}" onclick="S.ws='${k}';renderWorkshop()">${l}</button>`).join('')}</div>${fn()}`;
+  if(S.ws==='bundle') previewBundle();
+};
+const recRow=(main,sub,actions)=>`<div class="item"><div class="item-main"><b>${main}</b><small>${sub}</small></div><div class="actions" style="margin:0">${actions}</div></div>`;
+const delBtn=(col,id,msg)=>`<button class="icon-btn danger" onclick="delRec('${col}',${id},'${msg}')" aria-label="حذف"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>`;
+
+function wsTransfer(){
+  const {bal}=calc();
+  const prods=db.products.filter(p=>!isMat(p)), cons=db.parties.filter(p=>p.type==='contractor'), mats=db.products.filter(isMat);
+  const open=db.transfers.filter(t=>!t.returned), done=db.transfers.filter(t=>t.returned).slice(-20).reverse();
+  const tRow=(t,isOpen)=>recRow(
+    `${esc(t.code||'')} — ${esc(prodOf(t.productId)?.name||'?')}`,
+    `${esc(partyName(t.contractorId))} · ارسال ${jStr(t.date)} · ${faNum(t.sentBaseQty,2)} عدد`+
+    (isOpen?'':`<br>سالم ${faNum(t.returnedGoodQty,2)} · شکسته ${faNum(t.returnedBrokenQty,2)} · دستمزد ${money(t.wageTotal)}`),
+    (isOpen?`<button class="btn btn-primary btn-sm" onclick="openReceive(${t.id})">دریافت</button>`:'')+delBtn('transfers',t.id,'این ارسال حذف شود؟ موجودی‌ها اصلاح می‌شود.'));
+  return `
+  <div class="card"><h3>ارسال کالای خام به ترانسفر</h3>
+    ${!cons.length?'<div class="hint">برای ارسال، ابتدا در «حساب‌ها» یک طرف حساب با نوع «پیمانکار ترانسفر» بسازید.</div>':''}
+    <label>کالای خام</label>
+    <select id="w-tp">${prods.map(p=>`<option value="${p.id}">${esc(p.name)} — خام: ${faNum(bal[p.id].raw,2)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>تعداد</label><input id="w-tq" inputmode="decimal" value="1"></div><div><label>واحد</label>${unitSel('w-tu')}</div></div>
+    <label>پیمانکار</label>
+    <select id="w-tc">${cons.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+    <label>مواد مصرفی ترانسفر (اختیاری)</label>
+    <select id="w-tm"><option value="">— بدون —</option>${mats.map(m=>`<option value="${m.id}">${esc(m.name)} — ${faNum(bal[m.id].stock,2)} ${esc(m.unitName||'')}</option>`).join('')}</select>
+    <div class="grid2"><div><label>مقدار مصرفی</label><input id="w-tmq" inputmode="decimal" value="0"></div>
+      <div><label>دستمزد هر عدد</label><input id="w-wage" inputmode="decimal" value="0"></div></div>
+    <div class="grid2"><div><label>پرداخت نقدی الان</label><input id="w-paid" inputmode="decimal" value="0"></div>
+      <div><label>تاریخ</label>${jField('w-date')}</div></div>
+    <button class="btn btn-primary btn-block" onclick="saveTransferSend()">ثبت ارسال</button>
+  </div>
+  <h3 class="sec">در جریان نزد ترانسفر (${faNum(open.length)})</h3>
+  <div class="list">${open.length?open.map(t=>tRow(t,true)).join(''):'<div class="empty">کالایی نزد ترانسفر نیست</div>'}</div>
+  <h3 class="sec">تکمیل‌شده (آخرین ۲۰)</h3>
+  <div class="list">${done.length?done.map(t=>tRow(t,false)).join(''):'<div class="empty">هنوز موردی نیست</div>'}</div>`;
+}
+async function saveTransferSend(){
+  const pid=Number($('w-tp').value), p=prodOf(pid), cid=Number($('w-tc').value), u=$('w-tu').value;
+  if(!p){toast('کالای خام را انتخاب کنید','error');return;}
+  if(!cid){toast('پیمانکار را انتخاب کنید (از حساب‌ها)','error');return;}
+  const qty=parseNum($('w-tq').value);
+  if(qty<=0){toast('تعداد معتبر نیست','error');return;}
+  const date=jIn('w-date'); if(!date){toast('تاریخ معتبر نیست','error');return;}
+  const base=qty*unitFactor(p,u);
+  const avail=calc().bal[pid].raw;
+  if(base>avail&&!(await ask(`موجودی خام کافی نیست (${faNum(avail,2)} عدد). ادامه می‌دهید؟`,{ok:'ادامه',danger:true}))) return;
+  const mid=Number($('w-tm').value)||null, mq=parseNum($('w-tmq').value);
+  const wage=parseNum($('w-wage').value), paid=parseNum($('w-paid').value);
+  db.transfers.push({id:genId(),code:genCode('TR'),date,contractorId:cid,productId:pid,qty,unitType:u,sentBaseQty:base,
+    transferProductId:mid,transferQty:mid?mq:0,wagePerPiece:wage,wageTotal:0,wagePaid:paid,
+    paidLog:paid?[{date,amount:paid}]:[],sent:true,returned:false});
+  saveDB(); renderWorkshop(); toast('ارسال ثبت شد','ok');
+}
+function openReceive(id){
+  const t=db.transfers.find(x=>x.id===id); if(!t) return;
+  const p=prodOf(t.productId);
+  openModal('دریافت از ترانسفر',`
+    <div class="info">${esc(t.code)} — ${esc(p?p.name:'')} · ارسال‌شده: <b>${faNum(t.sentBaseQty,2)}</b> عدد</div>
+    <div class="grid2"><div><label>سالم (عدد)</label><input id="rc-good" inputmode="decimal" value="${t.sentBaseQty}"></div>
+      <div><label>شکسته (عدد)</label><input id="rc-brk" inputmode="decimal" value="0"></div></div>
+    <div class="grid2"><div><label>دستمزد کل</label><input id="rc-wage" inputmode="decimal" value="${(Number(t.wagePerPiece)||0)*t.sentBaseQty}"></div>
+      <div><label>پرداخت نقدی الان</label><input id="rc-paid" inputmode="decimal" value="0"></div></div>
+    <label>تاریخ دریافت</label>${jField('rc-date')}`,
+    `<button class="btn btn-primary btn-block" onclick="saveReceive(${id})">ثبت دریافت</button>
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+}
+async function saveReceive(id){
+  const t=db.transfers.find(x=>x.id===id); if(!t) return;
+  const good=parseNum($('rc-good').value), brk=parseNum($('rc-brk').value);
+  if(good+brk<=0){toast('تعداد را وارد کنید','error');return;}
+  const date=jIn('rc-date'); if(!date){toast('تاریخ معتبر نیست','error');return;}
+  if(Math.abs(good+brk-t.sentBaseQty)>0.0001&&!(await ask(`جمع سالم و شکسته (${faNum(good+brk,2)}) با ارسالی (${faNum(t.sentBaseQty,2)}) برابر نیست. ثبت شود؟`,{ok:'ثبت شود',danger:true}))) return;
+  const paid=parseNum($('rc-paid').value);
+  t.paidLog=Array.isArray(t.paidLog)?t.paidLog:tPaidLog(t);
+  if(paid) t.paidLog.push({date,amount:paid});
+  t.wagePaid=t.paidLog.reduce((s,x)=>s+(Number(x.amount)||0),0);
+  t.returned=true; t.returnDate=date; t.returnedGoodQty=good; t.returnedBrokenQty=brk;
+  t.wageTotal=parseNum($('rc-wage').value);
+  saveDB(); closeModal(); renderWorkshop(); toast('دریافت ثبت شد','ok');
+}
+
+function wsFiring(){
+  const prods=db.products.filter(p=>!isMat(p));
+  const list=db.firings.slice(-30).reverse();
+  return `<div class="card"><h3>ثبت پخت کوره</h3>
+    <label>محصول</label>
+    <select id="wf-prod">${prods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>منبع</label><select id="wf-src"><option value="readyFire">آماده پخت</option><option value="raw">خام</option></select></div>
+      <div><label>ورودی (عدد)</label><input id="wf-in" inputmode="decimal" value="1"></div></div>
+    <div class="grid2"><div><label>سالم (عدد)</label><input id="wf-good" inputmode="decimal" value="1"></div>
+      <div><label>شکسته (عدد)</label><input id="wf-brk" inputmode="decimal" value="0"></div></div>
+    <div class="grid2"><div><label>هزینه کوره</label><input id="wf-cost" inputmode="decimal" value="0"></div>
+      <div><label>تاریخ</label>${jField('wf-date')}</div></div>
+    <button class="btn btn-primary btn-block" onclick="saveFiring()">ثبت پخت</button></div>
+    <h3 class="sec">پخت‌های اخیر</h3>
+    <div class="list">${list.length?list.map(f=>recRow(`${esc(f.code||'')} — ${esc(prodOf(f.productId)?.name||'?')}`,
+      `${jStr(f.date)} · ورودی ${faNum(f.inputBaseQty,2)} · سالم ${faNum(f.goodBaseQty,2)} · شکسته ${faNum(f.brokenBaseQty,2)}`,
+      delBtn('firings',f.id,'این پخت حذف شود؟'))).join(''):'<div class="empty">پختی ثبت نشده</div>'}</div>`;
+}
+async function saveFiring(){
+  const pid=Number($('wf-prod').value), p=prodOf(pid);
+  if(!p){toast('کالا را انتخاب کنید','error');return;}
+  const src=$('wf-src').value, inp=parseNum($('wf-in').value), good=parseNum($('wf-good').value), brk=parseNum($('wf-brk').value), cost=parseNum($('wf-cost').value);
+  const date=jIn('wf-date');
+  if(inp<=0||!date){toast('ورودی یا تاریخ معتبر نیست','error');return;}
+  if(Math.abs(good+brk-inp)>0.0001&&!(await ask(`سالم + شکسته (${faNum(good+brk,2)}) با ورودی (${faNum(inp,2)}) برابر نیست. ثبت شود؟`,{ok:'ثبت شود',danger:true}))) return;
+  const avail=calc().bal[pid][src==='raw'?'raw':'readyFire'];
+  if(inp>avail&&!(await ask(`موجودی ${src==='raw'?'خام':'آماده پخت'} کافی نیست (${faNum(avail,2)}). ادامه؟`,{ok:'ادامه',danger:true}))) return;
+  const f={id:genId(),code:genCode('FR'),date,productId:pid,sourceStage:src,inputBaseQty:inp,goodBaseQty:good,brokenBaseQty:brk,cost,expenseId:null};
+  if(cost>0){
+    const e={id:genId(),date,category:'برق و گاز کوره',amount:cost,description:'هزینه پخت '+f.code,partyId:null,paid:true};
+    db.expenses.push(e); f.expenseId=e.id;
+  }
+  db.firings.push(f); saveDB(); renderWorkshop(); toast('پخت ثبت شد','ok');
+}
+
+function wsBundle(){
+  const combos=db.products.filter(p=>p.kind==='product'&&p.isCombined&&p.bundleItems.length);
+  const list=db.bundles.slice(-30).reverse();
+  return `<div class="card"><h3>ساخت ست</h3>
+    ${!combos.length?'<div class="hint">ابتدا در «کالاها» یک محصول را «ست / ترکیبی» کنید و اجزایش را مشخص کنید.</div>':''}
+    <label>محصول ست</label>
+    <select id="wb-prod" onchange="previewBundle()">${combos.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>تعداد ست</label><input id="wb-qty" inputmode="decimal" value="1" oninput="previewBundle()"></div>
+      <div><label>تاریخ</label>${jField('wb-date')}</div></div>
+    <div id="wb-prev"></div>
+    <button class="btn btn-primary btn-block" onclick="saveBundle()" ${combos.length?'':'disabled'}>ثبت ساخت ست</button></div>
+    <h3 class="sec">ساخت‌های اخیر</h3>
+    <div class="list">${list.length?list.map(b=>recRow(`${esc(b.code||'')} — ${esc(prodOf(b.productId)?.name||'?')}: ${faNum(b.qty,2)} ست`,
+      `${jStr(b.date)} · ${(b.components||[]).map(c=>esc(prodOf(c.productId)?.name||'?')+' × '+faNum(c.qty,2)).join(' + ')}`,
+      delBtn('bundles',b.id,'این ساخت ست حذف شود؟'))).join(''):'<div class="empty">ستی ساخته نشده</div>'}</div>`;
+}
+function previewBundle(){
+  const el=$('wb-prod'); if(!el||!$('wb-prev')) return;
+  const p=prodOf(Number(el.value)); if(!p) return;
+  const q=parseNum($('wb-qty').value)||0, B=calc().bal;
+  let h=`<div class="small">اجزای لازم برای ${faNum(q,2)} ست:</div>`;
+  (p.bundleItems||[]).forEach(bi=>{
+    const c=prodOf(bi.productId), need=bi.qty*q, have=c?B[c.id].finished:0;
+    h+=rl(esc(c?c.name:'حذف‌شده'),`<span class="${have<need?'neg':'pos'}">${faNum(need,2)} لازم · ${faNum(have,2)} موجود</span>`);
+  });
+  $('wb-prev').innerHTML=h;
+}
+async function saveBundle(){
+  const p=prodOf(Number($('wb-prod').value)), q=parseNum($('wb-qty').value), date=jIn('wb-date');
+  if(!p||q<=0||!date){toast('اطلاعات ست ناقص است','error');return;}
+  const comps=(p.bundleItems||[]).map(bi=>({productId:bi.productId,qty:bi.qty*q}));
+  const B=calc().bal;
+  const short=comps.filter(c=>!prodOf(c.productId)||B[c.productId].finished<c.qty);
+  if(short.length&&!(await ask('موجودی آماده فروش برخی اجزا کافی نیست. ادامه می‌دهید؟',{ok:'ادامه',danger:true}))) return;
+  db.bundles.push({id:genId(),code:genCode('ST'),date,productId:p.id,qty:q,components:comps});
+  saveDB(); renderWorkshop(); toast('ست ساخته شد','ok');
+}
+
+function wsPack(){
+  const prods=db.products.filter(p=>!isMat(p)), mats=db.products.filter(isMat), {bal}=calc();
+  const list=db.packings.slice(-30).reverse();
+  return `<div class="card"><h3>ثبت بسته‌بندی</h3>
+    <label>محصول</label>
+    <select id="wp-prod">${prods.map(p=>`<option value="${p.id}">${esc(p.name)} — آماده فروش: ${faNum(bal[p.id].finished,2)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>تعداد عدد بسته‌بندی‌شده</label><input id="wp-pcs" inputmode="decimal" value="1"></div>
+      <div><label>تعداد کارتن</label><input id="wp-ctn" inputmode="decimal" value="0"></div></div>
+    <label>کارتن / جعبه مصرفی (اختیاری)</label>
+    <select id="wp-mat"><option value="">— بدون —</option>${mats.map(m=>`<option value="${m.id}">${esc(m.name)} — ${faNum(bal[m.id].stock,2)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>تعداد مصرفی</label><input id="wp-mq" inputmode="decimal" value="0"></div>
+      <div><label>تاریخ</label>${jField('wp-date')}</div></div>
+    <label>یادداشت</label><input id="wp-note" autocomplete="off">
+    <button class="btn btn-primary btn-block" onclick="savePack()">ثبت بسته‌بندی</button></div>
+    <h3 class="sec">بسته‌بندی‌های اخیر</h3>
+    <div class="list">${list.length?list.map(k=>recRow(esc(prodOf(k.productId)?.name||'?'),
+      `${jStr(k.date)} · ${faNum(k.packedPieces,2)} عدد · ${faNum(k.cartonCount,2)} کارتن${k.note?' · '+esc(k.note):''}`,
+      delBtn('packings',k.id,'این بسته‌بندی حذف شود؟'))).join(''):'<div class="empty">بسته‌بندی ثبت نشده</div>'}</div>`;
+}
+function savePack(){
+  const pid=Number($('wp-prod').value), pcs=parseNum($('wp-pcs').value), date=jIn('wp-date');
+  if(!prodOf(pid)||pcs<=0||!date){toast('تعداد یا تاریخ معتبر نیست','error');return;}
+  db.packings.push({id:genId(),date,productId:pid,packedPieces:pcs,cartonCount:parseNum($('wp-ctn').value),
+    cartonProductId:Number($('wp-mat').value)||null,cartonCountMat:parseNum($('wp-mq').value),note:$('wp-note').value.trim()});
+  saveDB(); renderWorkshop(); toast('ثبت شد','ok');
+}
+
+function wsWaste(){
+  const prods=db.products.filter(p=>!isMat(p));
+  const list=db.wastes.slice(-30).reverse();
+  const stLbl={raw:'خام',readyFire:'آماده پخت',finished:'آماده فروش'};
+  return `<div class="card"><h3>ثبت ضایعات</h3>
+    <label>محصول</label>
+    <select id="ww-prod">${prods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <div class="grid2"><div><label>مرحله</label><select id="ww-stage"><option value="raw">خام</option><option value="readyFire">آماده پخت</option><option value="finished">آماده فروش</option></select></div>
+      <div><label>واحد</label>${unitSel('ww-unit')}</div></div>
+    <div class="grid2"><div><label>تعداد</label><input id="ww-qty" inputmode="decimal" value="1"></div>
+      <div><label>تاریخ</label>${jField('ww-date')}</div></div>
+    <label>دلیل</label><input id="ww-reason" autocomplete="off">
+    <button class="btn btn-primary btn-block" onclick="saveWaste()">ثبت ضایعات</button></div>
+    <h3 class="sec">ضایعات اخیر</h3>
+    <div class="list">${list.length?list.map(w=>recRow(esc(prodOf(w.productId)?.name||'?')+' — '+faNum(w.baseQty,2)+' عدد',
+      `${jStr(w.date)} · ${stLbl[w.stage]||''}${w.reason?' · '+esc(w.reason):''} · ${money(w.cost)}`,
+      delBtn('wastes',w.id,'این ضایعات حذف شود؟'))).join(''):'<div class="empty">ضایعاتی ثبت نشده</div>'}</div>`;
+}
+async function saveWaste(){
+  const pid=Number($('ww-prod').value), p=prodOf(pid);
+  if(!p){toast('کالا را انتخاب کنید','error');return;}
+  const stage=$('ww-stage').value, base=parseNum($('ww-qty').value)*unitFactor(p,$('ww-unit').value);
+  const date=jIn('ww-date');
+  if(base<=0||!date){toast('تعداد یا تاریخ معتبر نیست','error');return;}
+  const avail=calc().bal[pid][stage];
+  if(base>avail&&!(await ask(`موجودی کافی نیست (${faNum(avail,2)} عدد). ادامه؟`,{ok:'ادامه',danger:true}))) return;
+  db.wastes.push({id:genId(),date,productId:pid,baseQty:base,stage,reason:$('ww-reason').value.trim(),cost:base*(p.costPrice||0)});
+  saveDB(); renderWorkshop(); toast('ضایعات ثبت شد','ok');
+}
+</script>
+<script>
+/* ========== کالاها ========== */
+RENDER.products=function renderProducts(){
+  const mat=S.ptab==='material';
+  $('pg-products').innerHTML=`
+    <div class="greet"><h1>کالاها</h1><button class="btn btn-ghost btn-sm" onclick="openCats()">نوع جنس‌ها</button></div>
+    <div class="seg">${[['product','محصولات کارگاه'],['material','مواد اولیه']].map(([k,l])=>`<button class="${S.ptab===k?'on':''}" onclick="S.ptab='${k}';renderProducts()">${l}</button>`).join('')}</div>
+    <div class="quick" style="grid-template-columns:1fr 1fr"><button class="btn btn-primary btn-block" onclick="openProductForm()">+ ${mat?'ماده اولیه جدید':'کالای جدید'}</button>${mat?'':'<button class="btn btn-ghost btn-block" onclick="catAdd(null)">+ سر دسته</button>'}</div>
+    <input id="pq" placeholder="جستجو: نام، کد، دسته، جنس" value="${esc(S.pq)}" oninput="S.pq=this.value;refreshProducts()" autocomplete="off">
+    <div id="plist" class="list"></div>`;
+  refreshProducts();
+};
+S.open=S.open||{};
+function productCard(p,bal){
+  const b=bal[p.id]; if(!b) return '';
+  const mat=isMat(p);
+  const low=p.minStock>0&&(mat?b.stock:b.finished)<=p.minStock;
+  const stock=mat
+    ?`<div class="stk-grid" style="grid-template-columns:1fr"><div><small>موجودی</small><b>${formatStock(p,b.stock)}</b></div></div>`
+    :`<div class="stk-grid"><div><small>خام</small><b>${faNum(b.raw,2)}</b></div><div><small>ترانسفر</small><b>${faNum(b.contractor,2)}</b></div><div><small>آماده پخت</small><b>${faNum(b.readyFire,2)}</b></div><div><small>آماده فروش</small><b class="${b.finished<0?'neg':''}">${faNum(b.finished,2)}</b></div><div><small>ضایعات</small><b>${faNum(b.waste,2)}</b></div></div>`;
+  const types=(p.types||[]).map(esc).join('، ');
+  return `<div class="card" style="margin-bottom:8px">
+    <div class="pc-head"><div><b>${esc(p.name)}</b>${p.code?` <span class="chip">${esc(p.code)}</span>`:''}${p.isCombined?' <span class="chip">ست</span>':''}</div>${low?'<span class="chip warn">کم‌موجود</span>':''}</div>
+    ${types?`<div class="small">${types}</div>`:''}
+    <div class="prices"><span>تک: ${faNum(p.unitPrice)}</span>${mat?'':`<span>دست: ${faNum(p.dozenPrice||p.unitPrice*(p.dozenQty||6))}</span><span>کارتن: ${faNum(p.cartonPrice||p.unitPrice*(p.cartonQty||72))}</span>`}<span class="muted">خرید: ${faNum(p.costPrice)}</span></div>
+    ${stock}
+    <div class="actions"><button class="btn btn-primary btn-sm" onclick="openRawIn(null,${p.id})">ورود خام</button><button class="btn btn-ghost btn-sm" onclick="openProductForm(${p.id})">ویرایش</button>${mat?'':`<button class="btn btn-ghost btn-sm" onclick="openLedger(${p.id})">گردش</button>`}<button class="btn btn-ghost btn-sm" onclick="openAdjust(${p.id})">اصلاح</button></div>
+  </div>`;
+}
+function catTreeHTML(pid,bal){
+  let h='';
+  db.categoryTree.filter(c=>(c.parentId||null)===pid).sort(byName).forEach(c=>{
+    const open=S.open[c.id]!==false;
+    const prods=db.products.filter(p=>!isMat(p)&&p.categoryId===c.id).sort(byName);
+    const subs=db.categoryTree.filter(x=>x.parentId===c.id).length;
+    h+=`<div class="node">
+      <div class="node-head" onclick="toggleNode(${c.id})">
+        <svg class="caret ${open?'open':''}" aria-hidden="true"><use href="#i-chev"/></svg><b>${esc(c.name)}</b>
+        <small class="muted">${faNum(prods.length)} کالا${subs?' · '+faNum(subs)+' زیرمجموعه':''}</small></div>
+      <div class="actions node-actions">
+        <button class="btn btn-ghost btn-sm" onclick="catAdd(${c.id})">+ زیرمجموعه</button>
+        <button class="btn btn-ghost btn-sm" onclick="openProductForm(null,${c.id})">+ کالا</button>
+        <button class="btn btn-ghost btn-sm" onclick="openRawIn(${c.id},null)">ورود خام</button>
+        <button class="icon-btn" onclick="catRename(${c.id})" aria-label="ویرایش نام"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg></button>
+        <button class="icon-btn danger" onclick="catDel(${c.id})" aria-label="حذف"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
+      </div>
+      ${open?`${prods.map(p=>productCard(p,bal)).join('')}${catTreeHTML(c.id,bal)}`:''}
+    </div>`;
+  });
+  return h;
+}
+function toggleNode(id){ S.open[id]=(S.open[id]===false); refreshProducts(); }
+function refreshProducts(){
+  const el=$('plist'); if(!el) return;
+  const mat=S.ptab==='material', {bal}=calc();
+  const q=(S.pq||'').trim().toLowerCase();
+  if(mat||q){
+    const list=db.products.filter(p=>isMat(p)===mat&&(!q||[p.name,p.code,catPath(p.categoryId),...(p.types||[])].join(' ').toLowerCase().includes(q))).sort(byName);
+    el.innerHTML=list.length?list.map(p=>productCard(p,bal)).join(''):'<div class="empty">موردی پیدا نشد</div>';
+    return;
+  }
+  const tree=catTreeHTML(null,bal);
+  const orphan=db.products.filter(p=>!isMat(p)&&!db.categoryTree.some(c=>c.id===p.categoryId)).sort(byName);
+  let out=tree;
+  if(orphan.length) out+=`<div class="node"><div class="node-head"><b>بدون دسته</b><small class="muted">${faNum(orphan.length)} کالا</small></div>${orphan.map(p=>productCard(p,bal)).join('')}</div>`;
+  el.innerHTML=out||'<div class="empty">هنوز سر دسته‌ای نساخته‌اید. با دکمه «+ سر دسته» شروع کنید.</div>';
+}
+function bundleRow(bi){
+  const opts=db.products.filter(x=>x.id!==S.editId).slice().sort(byName)
+    .map(x=>`<option value="${x.id}" ${bi&&bi.productId===x.id?'selected':''}>${esc(x.name)}${x.categoryId?' — '+esc(catPath(x.categoryId)):''}</option>`).join('');
+  const div=document.createElement('div'); div.className='brow';
+  div.innerHTML=`<select class="bp">${opts}</select><input class="bq" inputmode="decimal" value="${bi?bi.qty:1}"><button class="icon-btn danger" onclick="this.parentElement.remove()" aria-label="حذف"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>`;
+  $('pr-bundles').appendChild(div);
+}
+function toggleKind(){
+  const mat=$('pr-kind').value==='material';
+  $('pr-prod').classList.toggle('hidden',mat);
+  $('pr-mat').classList.toggle('hidden',!mat);
+}
+function toggleCombo(){
+  const on=$('pr-combined').checked;
+  $('pr-combo').classList.toggle('hidden',!on);
+  if(on&&!$('pr-bundles').children.length) bundleRow();
+}
+function openProductForm(id,presetCat){
+  const p=id?prodOf(id):null;
+  S.editId=id||null;
+  const mat=p?isMat(p):S.ptab==='material';
+  const types=db.productTypes;
+  openModal(p?'ویرایش کالا':(mat?'ماده اولیه جدید':'کالای جدید'),`
+    <label>نوع</label>
+    <select id="pr-kind" ${p?'disabled':''} onchange="toggleKind()">
+      <option value="product" ${!mat?'selected':''}>محصول کارگاه</option>
+      <option value="material" ${mat?'selected':''}>ماده اولیه / ترانسفر / بسته‌بندی</option></select>
+    <label>نام</label><input id="pr-name" value="${esc(p?p.name:'')}" autocomplete="off">
+    <div class="grid2"><div><label>کد (اختیاری)</label><input id="pr-code" value="${esc(p?p.code:'')}"></div>
+      <div><label>حداقل موجودی برای هشدار</label><input id="pr-min" inputmode="decimal" value="${p?(p.minStock||0):0}"></div></div>
+    <div class="grid2"><div><label>قیمت فروش (هر واحد تک)</label><input id="pr-price" inputmode="decimal" value="${p?(p.unitPrice||''):''}"></div>
+      <div><label>قیمت خرید / تمام‌شده</label><input id="pr-cost" inputmode="decimal" value="${p?(p.costPrice||''):''}"></div></div>
+    <div id="pr-prod" class="${mat?'hidden':''}">
+      <label>دسته‌بندی</label>
+      <div class="inline"><select id="pr-cat">${catOptions(p?p.categoryId:(presetCat||null))}</select>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="addCat(false)">+ زیرمجموعه</button>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="addCat(true)">+ اصلی</button></div>
+      <label>نوع جنس</label>
+      <div class="chips-check">${types.length?types.map(t=>`<label class="chk"><input type="checkbox" value="${esc(t)}" ${p&&(p.types||[]).includes(t)?'checked':''}> ${esc(t)}</label>`).join(''):'<small class="muted">نوع جنسی تعریف نشده</small>'}</div>
+      <div class="grid2"><div><label>تعداد در هر دست</label><input id="pr-dozen" inputmode="numeric" value="${p?(p.dozenQty||6):6}"></div>
+        <div><label>تعداد در هر کارتن</label><input id="pr-carton" inputmode="numeric" value="${p?(p.cartonQty||72):72}"></div></div>
+      <div class="grid2"><div><label>قیمت فروش دست (اختیاری)</label><input id="pr-dozenprice" inputmode="decimal" value="${p&&p.dozenPrice?p.dozenPrice:''}" placeholder="خودکار"></div>
+        <div><label>قیمت فروش کارتن (اختیاری)</label><input id="pr-cartonprice" inputmode="decimal" value="${p&&p.cartonPrice?p.cartonPrice:''}" placeholder="خودکار"></div></div>
+      <label class="chk" style="margin:10px 0 0"><input type="checkbox" id="pr-combined" ${p&&p.isCombined?'checked':''} onchange="toggleCombo()"> این کالا ست / ترکیبی است</label>
+      <div id="pr-combo" class="${p&&p.isCombined?'':'hidden'}" style="margin-top:8px">
+        <div class="small">اجزای یک ست (برای ساخت یک ست):</div>
+        <div id="pr-bundles"></div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="bundleRow()">+ جزء</button>
+      </div>
+    </div>
+    <div id="pr-mat" class="${mat?'':'hidden'}">
+      <label>نوع ماده</label>
+      <select id="pr-mattype">${['ترانسفر','بسته‌بندی','خام بلور/سرامیک','سایر'].map(x=>`<option ${p&&p.materialType===x?'selected':''}>${x}</option>`).join('')}</select>
+      <label>واحد شمارش</label><input id="pr-unitname" value="${esc(p&&p.unitName?p.unitName:'عدد')}">
+    </div>`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="saveProduct(${id||'null'})">ذخیره</button>
+     ${p?`<button class="btn btn-danger btn-block" onclick="deleteProduct(${id})">حذف کالا</button>`:''}
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+  if(p&&p.isCombined) (p.bundleItems||[]).forEach(bi=>bundleRow(bi));
+}
+async function addCat(root){
+  const sel=$('pr-cat');
+  const parent=root?null:(Number(sel.value)||null);
+  if(!root&&!parent){toast('اول یک دسته را انتخاب کنید','error');return;}
+  const name=await ask(root?'نام دسته اصلی جدید':'نام زیرمجموعه جدید',{input:{value:'',placeholder:'مثلاً لیوان'},ok:'افزودن'});
+  if(!name) return;
+  const c={id:genId(),name,parentId:parent};
+  db.categoryTree.push(c); saveDB();
+  sel.innerHTML=catOptions(c.id);
+}
+function saveProduct(id){
+  const name=$('pr-name').value.trim();
+  if(!name){toast('نام کالا را وارد کنید','error');return;}
+  const kind=$('pr-kind').value, code=$('pr-code').value.trim();
+  const minStock=parseNum($('pr-min').value), unitPrice=parseNum($('pr-price').value), costPrice=parseNum($('pr-cost').value);
+  let data;
+  if(kind==='material'){
+    data={kind,name,code,categoryId:null,types:[],materialType:$('pr-mattype').value,unitName:$('pr-unitname').value.trim()||'عدد',
+      unitPrice,costPrice,dozenQty:1,cartonQty:1,dozenPrice:0,cartonPrice:0,isCombined:false,bundleItems:[],minStock};
+  } else {
+    const types=[...document.querySelectorAll('#pr-prod .chk input:checked')].map(c=>c.value);
+    const isCombined=$('pr-combined').checked;
+    const bundleItems=isCombined?[...document.querySelectorAll('#pr-bundles .brow')].map(r=>({productId:Number(r.querySelector('.bp').value),qty:parseNum(r.querySelector('.bq').value)}))
+      .filter(b=>b.productId&&b.qty>0&&b.productId!==id):[];
+    data={kind,name,code,categoryId:Number($('pr-cat').value)||null,types,
+      dozenQty:parseNum($('pr-dozen').value)||6,cartonQty:parseNum($('pr-carton').value)||72,
+      unitPrice,costPrice,dozenPrice:parseNum($('pr-dozenprice').value),cartonPrice:parseNum($('pr-cartonprice').value),
+      isCombined,bundleItems,materialType:'',unitName:'عدد',minStock};
+  }
+  if(id) Object.assign(prodOf(id),data);
+  else db.products.push({id:genId(),...data});
+  saveDB(); closeModal(); renderProducts(); toast('ذخیره شد','ok');
+}
+function usedProduct(id){
+  return db.invoices.some(i=>(i.items||[]).some(it=>it.productId===id))
+    ||db.transfers.some(t=>t.productId===id||t.transferProductId===id)
+    ||db.firings.some(f=>f.productId===id)
+    ||db.bundles.some(b=>b.productId===id||(b.components||[]).some(c=>c.productId===id))
+    ||db.wastes.some(w=>w.productId===id)||db.adjustments.some(a=>a.productId===id)
+    ||db.packings.some(k=>k.productId===id||k.cartonProductId===id)
+    ||db.products.some(p=>(p.bundleItems||[]).some(b=>b.productId===id));
+}
+async function deleteProduct(id){
+  if(usedProduct(id)){toast('این کالا در فاکتور یا عملیات استفاده شده و حذف نمی‌شود','error');return;}
+  if(!(await ask('این کالا حذف شود؟',{ok:'حذف',danger:true}))) return;
+  db.products=db.products.filter(x=>x.id!==id);
+  saveDB(); closeModal(); renderProducts(); toast('حذف شد','ok');
+}
+
+/* دسته‌بندی و نوع جنس */
+function openCats(){renderCats();}
+function renderCats(){
+  openModal('نوع جنس‌ها',`<div class="small">نوع جنس‌ها (مثل بلور و سرامیک) برای کالاها به کار می‌روند.</div>
+    <div class="chips-check" style="margin-top:8px">${db.productTypes.map((t,i)=>`<span class="chk">${esc(t)} <a href="#" onclick="typeDel(${i});return false;" style="color:var(--bad);text-decoration:none;font-weight:800"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></span>`).join('')||'<small class="muted">نوع جنسی نیست</small>'}</div>
+    <button class="btn btn-ghost btn-block" onclick="typeAdd()">+ نوع جنس جدید</button>`,
+    `<button class="btn btn-ghost btn-block" onclick="closeModal()">بستن</button>`);
+}
+function afterCat(){ saveDB(); renderProducts(); }
+async function catAdd(parentId){
+  const name=await ask(parentId?'نام زیرمجموعه جدید':'نام سر دسته جدید',{input:{value:''},ok:'افزودن'});
+  if(!name) return;
+  if(parentId) S.open[parentId]=true;
+  db.categoryTree.push({id:genId(),name,parentId:parentId||null});
+  afterCat(); toast('دسته اضافه شد','ok');
+}
+async function catRename(id){
+  const c=db.categoryTree.find(x=>x.id===id); if(!c) return;
+  const name=await ask('نام جدید دسته',{input:{value:c.name},ok:'ذخیره'});
+  if(!name) return;
+  c.name=name; afterCat(); toast('نام ذخیره شد','ok');
+}
+async function catDel(id){
+  const c=db.categoryTree.find(x=>x.id===id); if(!c) return;
+  const parent=c.parentId||null;
+  const kids=db.categoryTree.filter(x=>x.parentId===id).length;
+  const prods=db.products.filter(p=>p.categoryId===id).length;
+  let msg=`دسته «${c.name}» حذف شود؟`;
+  if(kids||prods) msg+=` زیرمجموعه‌ها و کالاهای آن به ${parent?'دسته بالاتر':'بدون دسته'} منتقل می‌شوند.`;
+  if(!(await ask(msg,{ok:'حذف',danger:true}))) return;
+  db.categoryTree.forEach(x=>{if(x.parentId===id) x.parentId=parent;});
+  db.products.forEach(p=>{if(p.categoryId===id) p.categoryId=parent;});
+  db.categoryTree=db.categoryTree.filter(x=>x.id!==id);
+  afterCat(); toast('حذف شد','ok');
+}
+function catDescIds(id){const out=[id];for(let i=0;i<out.length;i++) db.categoryTree.filter(c=>c.parentId===out[i]).forEach(c=>out.push(c.id));return out;}
+/* ورود خام به انبار (بدون فاکتور خرید) */
+function openRawIn(catId,pid){
+  const sub=catId?catDescIds(catId):null;
+  const cands=db.products.filter(p=>!sub||sub.includes(p.categoryId)).sort(byName);
+  if(!cands.length){toast('در این دسته کالایی نیست','error');return;}
+  const sel=pid||cands[0].id;
+  openModal('ورود به انبار خام',`
+    <label>کالا</label>
+    <select id="ri-prod">${cands.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.categoryId?' — '+esc(catPath(p.categoryId)):''}</option>`).join('')}</select>
+    <div class="grid2"><div><label>تعداد</label><input id="ri-qty" inputmode="decimal" value="1"></div><div><label>واحد</label>${unitSel('ri-unit')}</div></div>
+    <label>تاریخ</label>${jField('ri-date')}
+    <label>یادداشت</label><input id="ri-note" autocomplete="off" placeholder="مثلاً خرید از بازار">`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="saveRawIn()">ثبت ورود</button>
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+}
+function saveRawIn(){
+  const p=prodOf(Number($('ri-prod').value));
+  if(!p){toast('کالا را انتخاب کنید','error');return;}
+  const qty=parseNum($('ri-qty').value);
+  const base=qty*(isMat(p)?1:unitFactor(p,$('ri-unit').value));
+  const date=jIn('ri-date');
+  if(base<=0||!date){toast('تعداد یا تاریخ معتبر نیست','error');return;}
+  db.adjustments.push({id:genId(),date,productId:p.id,stage:'raw',diff:base,note:$('ri-note').value.trim()||'ورود خام'});
+  saveDB(); closeModal(); renderProducts(); toast('ورود خام ثبت شد','ok');
+}
+async function typeAdd(){
+  const name=await ask('نوع جنس جدید (مثلاً ترکیبی)',{input:{value:''},ok:'افزودن'});
+  if(!name) return;
+  if(!db.productTypes.includes(name)) db.productTypes.push(name);
+  saveDB(); renderCats();
+}
+async function typeDel(i){
+  const t=db.productTypes[i]; if(t===undefined) return;
+  if(!(await ask(`«${t}» حذف شود؟`,{ok:'حذف',danger:true}))) return;
+  db.productTypes.splice(i,1); saveDB(); renderCats();
+}
+
+/* گردش کالا */
+function openLedger(pid){
+  const p=prodOf(pid); if(!p) return;
+  const ev=[], push=(date,desc,d)=>ev.push({date:date||'',desc,d});
+  db.invoices.forEach(inv=>(inv.items||[]).forEach(it=>{
+    if(it.productId!==pid) return;
+    const q=Number(it.baseQty)||0;
+    if(inv.type==='purchase'||inv.type==='purchase_return'){
+      const s=inv.type==='purchase'?q:-q;
+      push(inv.date,`${INV_LBL[inv.type]} ${inv.code||''}`,inv.purchaseStage==='finished'?{finished:s}:{raw:s});
+    }
+    else if(inv.type==='sale') push(inv.date,`فروش ${inv.code||''}`,{finished:-q});
+    else if(inv.type==='sale_return') push(inv.date,`برگشت از فروش ${inv.code||''}`,{finished:q});
+  }));
+  db.transfers.forEach(t=>{
+    if(t.productId!==pid) return;
+    const sent=Number(t.sentBaseQty)||0, gd=Number(t.returnedGoodQty)||0, bk=Number(t.returnedBrokenQty)||0;
+    push(t.date,`ارسال به ترانسفر ${t.code||''}`,{raw:-sent,contractor:sent});
+    if(t.returned) push(t.returnDate||t.date,`دریافت از ترانسفر ${t.code||''}`,{contractor:-(gd+bk),readyFire:gd,waste:bk});
+  });
+  db.firings.forEach(f=>{
+    if(f.productId!==pid) return;
+    const inp=Number(f.inputBaseQty)||0;
+    push(f.date,`پخت ${f.code||''}`,{[f.sourceStage==='raw'?'raw':'readyFire']:-inp,finished:Number(f.goodBaseQty)||0,waste:Number(f.brokenBaseQty)||0});
+  });
+  db.bundles.forEach(b=>{
+    if(b.productId===pid) push(b.date,`ساخت ست ${b.code||''}`,{finished:Number(b.qty)||0});
+    (b.components||[]).forEach(c=>{if(c.productId===pid) push(b.date,`مصرف در ست ${b.code||''}`,{finished:-(Number(c.qty)||0)});});
+  });
+  db.wastes.forEach(w=>{
+    if(w.productId!==pid) return;
+    const q=Number(w.baseQty)||0;
+    push(w.date,`ضایعات${w.reason?': '+w.reason:''}`,{[w.stage]:-q,waste:q});
+  });
+  db.adjustments.forEach(a=>{if(a.productId===pid) push(a.date,a.note||'اصلاح موجودی',{[a.stage]:Number(a.diff)||0});});
+  ev.sort((a,b)=>a.date.localeCompare(b.date));
+  const run={raw:0,contractor:0,readyFire:0,finished:0,waste:0};
+  const rows=ev.map(e=>{
+    Object.keys(run).forEach(k=>run[k]+=e.d[k]||0);
+    const c=k=>e.d[k]?faNum(run[k],2):'';
+    return `<tr><td>${jStr(e.date)}</td><td>${esc(e.desc)}</td><td>${c('raw')}</td><td>${c('contractor')}</td><td>${c('readyFire')}</td><td>${c('finished')}</td><td>${c('waste')}</td></tr>`;
+  }).join('');
+  openModal('گردش: '+p.name,`<div class="tbl-wrap"><table>
+    <tr><th>تاریخ</th><th>شرح</th><th>خام</th><th>ترانسفر</th><th>آماده پخت</th><th>آماده فروش</th><th>ضایعات</th></tr>
+    ${rows||'<tr><td colspan="7" class="muted">گردشی نیست</td></tr>'}</table></div>`,
+    `<button class="btn btn-ghost btn-block" onclick="closeModal()">بستن</button>`);
+}
+
+/* اصلاح موجودی بعد از شمارش */
+function openAdjust(pid){
+  const p=prodOf(pid); if(!p) return;
+  S.adjPid=pid;
+  const mat=isMat(p);
+  openModal('اصلاح موجودی: '+p.name,`
+    <div class="info">بعد از شمارش فیزیکی، عدد واقعی را وارد کنید تا اختلاف ثبت شود.</div>
+    ${mat?'':`<label>مرحله</label><select id="ad-stage" onchange="adjCur()"><option value="raw">خام</option><option value="readyFire">آماده پخت</option><option value="finished">آماده فروش</option></select>`}
+    <div class="grid2"><div><label>موجودی سیستم</label><input id="ad-cur" disabled></div>
+      <div><label>موجودی واقعی</label><input id="ad-new" inputmode="decimal" autocomplete="off"></div></div>
+    <label>تاریخ</label>${jField('ad-date')}`,
+    `<button class="btn btn-primary btn-block" onclick="saveAdjust(${pid})">ثبت اصلاح</button>
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+  adjCur();
+}
+function adjCur(){
+  const p=prodOf(S.adjPid); if(!p) return;
+  const b=calc().bal[p.id];
+  const cur=isMat(p)?b.stock:b[$('ad-stage').value];
+  $('ad-cur').value=toFa(faNum(cur,2));
+}
+function saveAdjust(pid){
+  const p=prodOf(pid); if(!p) return;
+  if($('ad-new').value.trim()===''){toast('موجودی واقعی را وارد کنید','error');return;}
+  const date=jIn('ad-date'); if(!date){toast('تاریخ معتبر نیست','error');return;}
+  const mat=isMat(p), stage=mat?'finished':$('ad-stage').value;
+  const b=calc().bal[pid], cur=mat?b.stock:b[stage];
+  const diff=parseNum($('ad-new').value)-cur;
+  if(Math.abs(diff)<0.0001){toast('اختلافی وجود ندارد','error');return;}
+  db.adjustments.push({id:genId(),date,productId:pid,stage,diff});
+  saveDB(); closeModal(); renderProducts(); toast('اصلاح ثبت شد','ok');
+}
+</script>
+<script>
+/* ========== حساب‌ها (طرف حساب‌ها) ========== */
+RENDER.parties=function renderParties(){
+  const {pb}=calc();
+  let recv=0,pay=0; Object.values(pb).forEach(v=>{if(v>0) recv+=v; else pay-=v;});
+  const list=db.parties.filter(p=>S.pt==='all'||p.type===S.pt).sort(byName);
+  $('pg-parties').innerHTML=`
+    <div class="greet"><h1>حساب‌ها</h1><button class="btn btn-primary btn-sm" onclick="openPartyForm()">+ طرف حساب</button></div>
+    <div class="kpis" style="margin-bottom:10px">
+      <div class="kpi"><small>مجموع طلب از طرف‌ها</small><b class="pos">${money(recv)}</b></div>
+      <div class="kpi"><small>مجموع بدهی ما</small><b class="neg">${money(pay)}</b></div></div>
+    <div class="seg wrap">${[['all','همه'],['customer','مشتری'],['supplier','تأمین‌کننده'],['contractor','پیمانکار'],['partner','همکار فروش']].map(([k,l])=>`<button class="${S.pt===k?'on':''}" onclick="S.pt='${k}';renderParties()">${l}</button>`).join('')}</div>
+    <div class="list">${list.length?list.map(p=>{const b=pb[p.id]||0;return `
+      <div class="item" onclick="openParty(${p.id})">
+        <div class="item-main"><b>${esc(p.name)}</b><small>${PT_LBL[p.type]||''}${p.city?' · '+esc(p.city):''}${p.phone?' · '+esc(p.phone):''}</small></div>
+        <div class="amt ${b>0?'pos':b<0?'neg':'muted'}">${balTxt(b)}</div></div>`;}).join(''):'<div class="empty">طرف حسابی نیست</div>'}</div>`;
+};
+function openPartyForm(id){
+  const p=id?db.parties.find(x=>x.id===id):null;
+  openModal(p?'ویرایش طرف حساب':'طرف حساب جدید',`
+    <label>نام</label><input id="pt-name" value="${esc(p?p.name:'')}" autocomplete="off">
+    <label>نوع</label>
+    <select id="pt-type">${Object.entries(PT_LBL).map(([k,v])=>`<option value="${k}" ${p&&p.type===k?'selected':''}>${v}</option>`).join('')}</select>
+    <div class="grid2"><div><label>موبایل</label><input id="pt-phone" inputmode="tel" value="${esc(p?p.phone:'')}"></div>
+      <div><label>شهر</label><input id="pt-city" value="${esc(p?p.city:'')}"></div></div>
+    <label>آدرس / یادداشت</label><textarea id="pt-addr" rows="2">${esc(p?p.address:'')}</textarea>`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="saveParty(${id||'null'})">ذخیره</button>
+     ${p?`<button class="btn btn-danger btn-block" onclick="deleteParty(${id})">حذف</button>`:''}
+     <button class="btn btn-ghost btn-block" onclick="closeModal()">انصراف</button>`);
+}
+function saveParty(id){
+  const name=$('pt-name').value.trim();
+  if(!name){toast('نام را وارد کنید','error');return;}
+  const data={name,type:$('pt-type').value,phone:$('pt-phone').value.trim(),city:$('pt-city').value.trim(),address:$('pt-addr').value.trim()};
+  if(id) Object.assign(db.parties.find(x=>x.id===id),data);
+  else db.parties.push({id:genId(),...data});
+  saveDB(); closeModal(); renderCur(); toast('ذخیره شد','ok');
+}
+async function deleteParty(id){
+  const used=db.invoices.some(i=>i.partyId===id||i.partnerId===id)||db.payments.some(x=>x.partyId===id)
+    ||db.transfers.some(t=>t.contractorId===id)||db.expenses.some(e=>e.partyId===id);
+  if(used){toast('این طرف حساب سابقه دارد و حذف نمی‌شود','error');return;}
+  if(!(await ask('این طرف حساب حذف شود؟',{ok:'حذف',danger:true}))) return;
+  db.parties=db.parties.filter(x=>x.id!==id);
+  saveDB(); closeModal(); renderCur(); toast('حذف شد','ok');
+}
+function openParty(id){
+  const p=db.parties.find(x=>x.id===id); if(!p) return;
+  const ev=partyEvents(id); let run=0;
+  const rows=ev.map(e=>{run+=e.delta;return `<tr><td>${jStr(e.date)}</td><td>${esc(e.desc)}</td><td>${faNum(e.amt)}</td><td class="${run>0?'pos':run<0?'neg':''}">${faNum(run)}</td></tr>`;}).join('');
+  const pays=db.payments.filter(x=>x.partyId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  openModal(p.name,`
+    <div class="info"><span class="chip">${PT_LBL[p.type]||''}</span> ${esc(p.phone||'')} ${esc(p.city||'')}</div>
+    <div class="balbig ${run>0?'pos':run<0?'neg':''}">${balTxt(run)}</div>
+    <div class="grid2"><button class="btn btn-primary" onclick="openPayForm(${id},'receive')">دریافت وجه</button>
+      <button class="btn btn-ghost" onclick="openPayForm(${id},'pay')">پرداخت وجه</button></div>
+    <h3 class="sec">صورت‌حساب</h3>
+    ${ev.length?`<div class="tbl-wrap"><table><tr><th>تاریخ</th><th>شرح</th><th>مبلغ</th><th>مانده</th></tr>${rows}</table></div>`:'<div class="empty">هنوز گردشی نیست</div>'}
+    ${pays.length?`<h3 class="sec">دریافت و پرداخت‌ها</h3><div class="list">${pays.map(x=>recRow(x.type==='receive'?'دریافت وجه':'پرداخت وجه',`${jStr(x.date)}${x.note?' · '+esc(x.note):''}`,`<b class="${x.type==='receive'?'pos':'neg'}">${money(x.amount)}</b>`+delBtn('payments',x.id,'این ثبت حذف شود؟'))).join('')}</div>`:''}`,
+    `<button class="btn btn-ghost btn-block" onclick="openPartyForm(${id})">ویرایش طرف حساب</button>`);
+}
+function openPayForm(pid,type){
+  openModal(`${type==='receive'?'دریافت وجه از':'پرداخت وجه به'} ${esc(partyName(pid))}`,`
+    <label>مبلغ</label><input id="py-amt" inputmode="decimal" autocomplete="off">
+    <label>تاریخ</label>${jField('py-date')}
+    <label>توضیح</label><input id="py-note" autocomplete="off">`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="savePay(${pid},'${type}')">ثبت</button>
+     <button class="btn btn-ghost btn-block" onclick="openParty(${pid})">انصراف</button>`);
+}
+function savePay(pid,type){
+  const amt=parseNum($('py-amt').value), date=jIn('py-date');
+  if(amt<=0||!date){toast('مبلغ یا تاریخ معتبر نیست','error');return;}
+  db.payments.push({id:genId(),partyId:pid,type,amount:amt,date,note:$('py-note').value.trim()});
+  saveDB(); openParty(pid); renderCur(); toast('ثبت شد','ok');
+}
+
+/* ========== گزارش‌ها ========== */
+function repRange(){
+  if(S.repP==='custom') return {from:parseJ(S.rf),to:parseJ(S.rt)||'9999-12-31'};
+  return presetRange(S.repP);
+}
+RENDER.reports=function renderReports(){
+  const r=repRange();
+  const tabs=[['profit','سود و زیان'],['production','تولید و ضایعات'],['partners','پیمانکار و همکار'],['expenses','هزینه‌ها'],['inventory','ارزش موجودی']];
+  const fn={profit:()=>repProfit(r),production:()=>repProduction(r),partners:()=>repPartners(r),expenses:()=>repExpenses(r),inventory:()=>repInventory()}[S.rep];
+  const showDate=S.rep!=='inventory';
+  const fromV=S.repP==='custom'?S.rf:(r.from?jStr(r.from):'');
+  const toV=S.repP==='custom'?S.rt:(r.to&&r.to<'9999'?jStr(r.to):todayJ());
+  $('pg-reports').innerHTML=`
+    <div class="greet"><h1>گزارش‌ها</h1></div>
+    <div class="seg wrap">${tabs.map(([k,l])=>`<button class="${S.rep===k?'on':''}" onclick="S.rep='${k}';renderReports()">${l}</button>`).join('')}</div>
+    ${showDate?`<div class="card">
+      <div class="seg">${[['month','این ماه'],['year','امسال'],['all','کل دوره']].map(([k,l])=>`<button class="${S.repP===k?'on':''}" onclick="S.repP='${k}';S.rf='';S.rt='';renderReports()">${l}</button>`).join('')}</div>
+      <div class="grid2"><div><label>از تاریخ</label><input id="rp-from" value="${esc(fromV)}" inputmode="numeric" placeholder="۱۴۰۵/۰۱/۰۱"></div>
+        <div><label>تا تاریخ</label><input id="rp-to" value="${esc(toV)}" inputmode="numeric"></div></div>
+      <button class="btn btn-ghost btn-block" onclick="applyRep()">اعمال بازه سفارشی</button></div>`:''}
+    ${fn?fn():''}`;
+};
+function applyRep(){
+  const f=$('rp-from').value.trim(), t=$('rp-to').value.trim();
+  if(f&&!parseJ(f)){toast('تاریخ «از» معتبر نیست','error');return;}
+  if(t&&!parseJ(t)){toast('تاریخ «تا» معتبر نیست','error');return;}
+  S.repP='custom'; S.rf=f; S.rt=t; renderReports();
+}
+function repProfit(r){
+  const s=summarize(r);
+  return `<div class="card"><h3>سود و زیان</h3>
+    ${rl('فروش کل',money(s.sales))}
+    ${rl('برگشت از فروش',money(s.saleRet))}
+    ${rl('فروش خالص',money(s.netSales))}
+    ${rl('بهای تمام‌شده کالای فروخته‌شده',money(s.cogs))}
+    ${rl('سود ناخالص',money(s.grossProfit),s.grossProfit>=0?'pos':'neg')}
+    ${rl('هزینه‌های ثبت‌شده',money(s.expenses))}
+    ${rl('دستمزد ترانسفر',money(s.wages))}
+    ${rl('ضرر ضایعات و شکستگی (تقریبی)',money(s.wasteVal))}
+    <div class="row-line grand"><span>سود خالص (تقریبی)</span><b class="${s.netProfit>=0?'pos':'neg'}">${money(s.netProfit)}</b></div>
+    <div class="small" style="margin-top:8px">فروش خودم: ${money(s.selfSales)} · فروش همکاران: ${money(s.partnerSales)} · خرید خالص: ${money(s.netPurch)} (خرید در سود محاسبه نمی‌شود؛ بهای کالا هنگام فروش لحاظ می‌شود.)</div>
+  </div>`;
+}
+function repProduction(r){
+  let rawIn=0,sent=0,rg=0,rb=0,fi=0,fg=0,fb=0,bn=0,wd=0,sold=0,pk=0;
+  db.invoices.forEach(inv=>{
+    if(!inR(inv.date,r)) return;
+    (inv.items||[]).forEach(it=>{
+      const p=prodOf(it.productId); if(!p||isMat(p)) return;
+      const q=Number(it.baseQty)||0;
+      if(inv.type==='purchase'&&inv.purchaseStage!=='finished') rawIn+=q;
+      if(inv.type==='sale') sold+=q;
+    });
+  });
+  db.transfers.forEach(t=>{
+    if(t.sent!==false&&inR(t.date,r)) sent+=Number(t.sentBaseQty)||0;
+    if(t.returned&&inR(t.returnDate||t.date,r)){rg+=Number(t.returnedGoodQty)||0; rb+=Number(t.returnedBrokenQty)||0;}
+  });
+  db.firings.forEach(f=>{
+    if(!inR(f.date,r)) return;
+    fi+=Number(f.inputBaseQty)||0; fg+=Number(f.goodBaseQty)||0; fb+=Number(f.brokenBaseQty)||0;
+  });
+  db.bundles.forEach(b=>{if(inR(b.date,r)) bn+=Number(b.qty)||0;});
+  db.wastes.forEach(w=>{if(inR(w.date,r)) wd+=Number(w.baseQty)||0;});
+  db.packings.forEach(k=>{if(inR(k.date,r)) pk+=Number(k.packedPieces)||0;});
+  const n=v=>faNum(v,2)+' عدد';
+  return `<div class="card"><h3>گردش تولید</h3>
+    ${rl('خام خریداری‌شده',n(rawIn))}
+    ${rl('ارسال به ترانسفر',n(sent))}
+    ${rl('برگشت سالم از ترانسفر',n(rg),'pos')}
+    ${rl('شکستگی ترانسفر',n(rb),'neg')}
+    ${rl('ورودی کوره',n(fi))}
+    ${rl('سالم کوره',n(fg),'pos')}
+    ${rl('شکستگی کوره',n(fb),'neg')}
+    ${rl('ست ساخته‌شده',faNum(bn,2)+' ست')}
+    ${rl('بسته‌بندی‌شده',n(pk))}
+    ${rl('ضایعات مستقل',n(wd),'neg')}
+    ${rl('فروش‌رفته',n(sold))}
+  </div>`;
+}
+function repPartners(r){
+  const {pb}=calc();
+  const cons=db.parties.filter(p=>p.type==='contractor');
+  const parts=db.parties.filter(p=>p.type==='partner');
+  let h='<h3 class="sec">پیمانکاران ترانسفر</h3>';
+  if(!cons.length) h+='<div class="empty">پیمانکاری ثبت نشده</div>';
+  cons.forEach(c=>{
+    let sent=0,good=0,brk=0,wage=0,paid=0;
+    db.transfers.forEach(t=>{
+      if(t.contractorId!==c.id) return;
+      if(t.sent!==false&&inR(t.date,r)) sent+=Number(t.sentBaseQty)||0;
+      if(t.returned&&inR(t.returnDate||t.date,r)){good+=Number(t.returnedGoodQty)||0; brk+=Number(t.returnedBrokenQty)||0; wage+=Number(t.wageTotal)||0;}
+      tPaidLog(t).forEach(x=>{if(inR(x.date,r)) paid+=Number(x.amount)||0;});
+    });
+    const b=pb[c.id]||0;
+    h+=`<div class="card"><h3>${esc(c.name)}</h3>
+      ${rl('ارسالی',faNum(sent,2)+' عدد')}${rl('سالم برگشتی',faNum(good,2)+' عدد','pos')}${rl('شکسته',faNum(brk,2)+' عدد','neg')}
+      ${rl('دستمزد',money(wage))}${rl('پرداختی در بازه',money(paid))}${rl('وضعیت حساب کل',balTxt(b),b>0?'pos':b<0?'neg':'')}</div>`;
+  });
+  h+='<h3 class="sec">همکاران فروش</h3>';
+  if(!parts.length) h+='<div class="empty">همکاری ثبت نشده</div>';
+  parts.forEach(pt=>{
+    let cnt=0,amt=0;
+    db.invoices.forEach(inv=>{
+      if(inv.type!=='sale'||inv.sellerType!=='partner'||inv.partnerId!==pt.id||!inR(inv.date,r)) return;
+      amt+=invTotal(inv); (inv.items||[]).forEach(it=>cnt+=Number(it.baseQty)||0);
+    });
+    h+=`<div class="card"><h3>${esc(pt.name)}</h3>${rl('تعداد فروش',faNum(cnt,2)+' عدد')}${rl('مبلغ فروش',money(amt))}</div>`;
+  });
+  return h;
+}
+function repExpenses(r){
+  const list=db.expenses.filter(e=>inR(e.date,r)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const total=list.reduce((s,e)=>s+(Number(e.amount)||0),0);
+  const byCat={}; list.forEach(e=>byCat[e.category]=(byCat[e.category]||0)+(Number(e.amount)||0));
+  const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...cats.map(x=>x[1]));
+  return `<div class="card"><h3>جمع هزینه‌ها: ${money(total)}</h3>
+    ${cats.length?cats.map(([c,v])=>`<div style="margin-bottom:10px">${rl(esc(c),money(v))}<div class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`).join(''):'<div class="empty">هزینه‌ای در این بازه نیست</div>'}
+    </div>
+    <button class="btn btn-primary btn-block" onclick="openExpense()">+ ثبت هزینه</button>
+    <h3 class="sec">فهرست هزینه‌ها</h3>
+    <div class="list">${list.map(e=>recRow(money(e.amount),
+      `${esc(e.category)}${e.description?' · '+esc(e.description):''}${e.partyId?' · '+esc(partyName(e.partyId)):''} · ${jStr(e.date)}${e.paid?'':' · <span class="neg">پرداخت‌نشده</span>'}`,
+      delBtn('expenses',e.id,'این هزینه حذف شود؟'))).join('')||'<div class="empty">—</div>'}</div>`;
+}
+function openExpense(){
+  const catOpts=db.expenseCategories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  openModal('ثبت هزینه',`
+    <label>مبلغ</label><input id="ex-amt" inputmode="decimal" autocomplete="off">
+    <label>دسته</label><select id="ex-cat">${catOpts}</select>
+    <label>یا دسته جدید</label><input id="ex-new" autocomplete="off">
+    <label>شرح</label><input id="ex-desc" autocomplete="off">
+    <label>طرف حساب (اختیاری)</label>
+    <select id="ex-party"><option value="">— بدون —</option>${db.parties.slice().sort(byName).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="ex-unpaid"> هنوز پرداخت نشده است</label>
+    <label>تاریخ</label>${jField('ex-date')}`,
+    `<button class="btn btn-primary btn-block btn-lg" onclick="saveExpense()">ثبت هزین
