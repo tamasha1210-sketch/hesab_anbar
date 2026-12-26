@@ -1,4 +1,4 @@
-const CACHE = 'kargah-v11';
+const CACHE = 'kargah-v12';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
